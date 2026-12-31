@@ -1,0 +1,9 @@
+.git/
+.env
+.env.*
+*-backup.html
+backup*.html
+index-before-*.html
+node_modules/
+index-firebase-test.html
+icon-*-old.png

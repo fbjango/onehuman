@@ -17,8 +17,10 @@ header{background:white;padding:16px 5%;display:flex;justify-content:space-betwe
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-.lang{background:white;color:#087f5b;border:1px solid #087f5b;border-radius:20px;padding:8px 15px}
+.lang{background:transparent;color:#087f5b;border:0;border-radius:0;padding:8px 10px}
 .hero{text-align:center;padding:45px 18px;background:linear-gradient(140deg,#dff3e7,#f5faf7)}
+.hero-logo{display:block;width:min(190px,55vw);height:auto;object-fit:contain;margin:0 auto 16px;border-radius:14px}
+body.oh-signed-in .hero-logo{display:none!important}
 .hero h1{font-size:32px;color:#087f5b;margin-bottom:12px}
 .hero p{line-height:1.8;color:#50695d;max-width:600px;margin:auto}
 .container{width:92%;max-width:850px;margin:25px auto}
@@ -290,9 +292,10 @@ h1,h2,h3,button,label {
  font-family:'Cairo','Poppins',sans-serif;
 }
 #ohWelcome {
- background:linear-gradient(145deg,#087f5b,#13a879);
- border-radius:25px;
- padding:30px 18px;
+ background:transparent;
+ border-radius:0;
+ padding:0;
+ margin:10px auto 24px;
 }
 #ohWelcome .panel {
  border-radius:20px;
@@ -409,6 +412,7 @@ body.oh-signed-in .actions .action {
 </header>
 
 <section class="hero">
+<img class="hero-logo" src="onehuman-intro.png" alt="ONE HUMAN - إنسان يساعد إنساناً">
 <h1 id="headline">إنسان يساعد إنساناً</h1>
 <p id="intro">كل إنسان لديه شيء يقدمه، وكل إنسان قد يحتاج إلى مساعدة. هنا نلتقي لنبني مجتمعاً أكثر تعاوناً.</p>
 </section>
@@ -832,7 +836,7 @@ $("logoutBtn").addEventListener("click",async()=>{
 
 const ohWelcome=document.createElement("section");
 ohWelcome.id="ohWelcome";
-ohWelcome.innerHTML='<h1>ONE HUMAN</h1><p class="oh-tagline">إنسان يساعد إنساناً</p><p>عالم واحد، وإنسانية واحدة.</p><p>One World. One Humanity.</p><p>مكان يجمع من يحتاج المساعدة بمن يستطيع تقديمها.</p><p>A community connecting people who need help with people who can offer it.</p>';
+ohWelcome.innerHTML="";
 const ohAnchor=document.getElementById("accountTitle")?.closest(".panel")||document.getElementById("accountTitle")||document.querySelector("main");
 if(ohAnchor) ohAnchor.parentNode.insertBefore(ohWelcome,ohAnchor);
 

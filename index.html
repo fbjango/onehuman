@@ -1,581 +1,487 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ONE HUMAN</title><link rel="icon" href="icon-192.png?v=44"><style>
+*{box-sizing:border-box;color-scheme:light}body{margin:0;font-family:system-ui,Arial;background:#062b18;color:#fff}button,input,select,textarea{font:inherit}
+.screen{display:none;min-height:100dvh;padding:18px 16px 92px;max-width:520px;margin:auto;background:radial-gradient(circle at 50% 0,#176b3a,#062b18 62%)}
+.screen.active{display:block}.logo{width:150px;height:150px;object-fit:contain;display:block;margin:24px auto;border-radius:50%}
+h1,h2{text-align:center;margin:8px 0}.gold{color:#ffd54a}.sub{text-align:center;opacity:.9;line-height:1.7}
+.btn{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(#35c759,#159947);color:#fff;font-weight:800;margin:8px 0;cursor:pointer}
+.btn.goldb{background:linear-gradient(#ffd54a,#e8a812);color:#173d29}.btn.ghost{background:#ffffff18;border:1px solid #ffffff55}
+input,select,textarea{width:100%;padding:14px;margin:7px 0;border-radius:14px;border:1px solid #ffffff44;background:#fff;color:#173d29}
+.card{background:#fff;color:#173d29;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #0005}
+.row{display:flex;gap:10px}.row>*{flex:1}.chip{display:inline-block;background:#e8f7ec;color:#147a3d;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:none;background:#042414f2;padding:8px;z-index:9}
+nav.show{display:flex}nav button{flex:1;background:none;border:0;color:#fff;font-size:12px;padding:8px 2px}nav b{display:block;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#fff;color:#173d29;border:0;border-radius:18px;padding:20px 10px;font-weight:800}
+.hero{width:100%;height:190px;object-fit:cover;border-radius:20px}.top{display:flex;align-items:center;justify-content:space-between}.back{background:#ffffff22;color:#fff;border:0;border-radius:12px;padding:9px 14px}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;z-index:99;background:#063d1e;color:#fff;padding:14px;border-radius:14px;text-align:center;display:none;box-shadow:0 4px 18px #0006}
+.listbtn{width:100%;text-align:right;background:#fff;color:#173d29;border:0;border-radius:14px;padding:16px;margin:6px 0;font-weight:700}
+.social{display:flex;gap:10px}.social button{flex:1;padding:13px;border-radius:14px;border:0;background:#fff;font-weight:800}
+.msg{max-width:80%;padding:11px 14px;border-radius:16px;margin:8px 0;background:#fff;color:#173d29}.msg.me{background:#35c759;color:#fff;margin-right:auto}
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#087f5b">
-<title>ONE HUMAN</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f8f6;color:#20372d}
-header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0001;position:sticky;top:0;z-index:5}
-.logo{display:flex;align-items:center}.logo img{display:block;width:58px;height:58px;object-fit:contain}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.lang{background:transparent;color:#087f5b;border:0;border-radius:0;padding:8px 10px}
-.hero{text-align:center;padding:45px 18px;background:linear-gradient(140deg,#dff3e7,#f5faf7)}
-.hero-logo{display:block;width:min(190px,55vw);height:auto;object-fit:contain;margin:0 auto 16px;border-radius:14px}
-body.oh-signed-in .hero-logo{display:none!important}
-.hero h1{font-size:32px;color:#087f5b;margin-bottom:12px}
-.hero p{line-height:1.8;color:#50695d;max-width:600px;margin:auto}
-.container{width:92%;max-width:850px;margin:25px auto}
-.panel,.post{background:white;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 14px #0000000a}
-.panel h2,.feed-title{color:#087f5b;margin-bottom:16px}
-.field{margin-bottom:13px}
-.field label{display:block;margin-bottom:7px;font-weight:bold;font-size:14px}
-.field input,.field textarea,.field select,.search{width:100%;padding:12px;border:1px solid #d9e5dd;border-radius:9px;background:white}
-.field textarea{min-height:90px;resize:vertical}
-.submit{width:100%;padding:13px;border:0;border-radius:9px;background:#087f5b;color:white;font-weight:bold}
-.auth-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.auth-buttons button{padding:12px;border:0;border-radius:9px;background:#087f5b;color:white}
-.auth-buttons .secondary{background:#e2f4e9;color:#087f5b}
-.status{font-size:13px;line-height:1.7;margin-top:12px;color:#50695d;overflow-wrap:anywhere}
-.notice{font-size:12px;color:#75877c;line-height:1.7;margin-top:12px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.action{border:0;border-radius:12px;padding:17px 10px;font-weight:bold;font-size:16px}
-.need{background:#087f5b;color:white}
-.offer{background:white;color:#087f5b;border:2px solid #087f5b}
-.feed-head{display:flex;align-items:center;margin:28px 0 14px}
-.post-type{display:inline-block;padding:5px 10px;border-radius:20px;background:#e2f4e9;color:#087f5b;font-size:12px;margin-bottom:10px}
-.post h3{margin-bottom:8px}
-.post p{line-height:1.7;color:#50695d;white-space:pre-wrap;overflow-wrap:anywhere}
-.post-meta{font-size:12px;color:#87968d;margin-top:13px}
-.delete{margin-top:12px;border:0;background:#fff0f0;color:#b33;padding:7px 12px;border-radius:7px}
-.empty{text-align:center;color:#829188;padding:30px}
-footer{text-align:center;background:#e6f2eb;color:#587064;padding:22px;margin-top:40px;font-size:13px}
-[hidden]{display:none!important}
-@media(max-width:480px){
-.hero h1{font-size:27px}
-.actions{grid-template-columns:1fr}
-}
+#home .welcome{background:linear-gradient(145deg,#0d5c2e,#083d20);border:1px solid #ffffff33;border-radius:24px;padding:18px 14px;text-align:center;box-shadow:0 12px 30px #0006;margin:12px 0}
+#home .welcome img{width:92px;height:92px;object-fit:contain;border-radius:50%}
+#home .welcome h1{font-size:34px;letter-spacing:.5px;margin:4px 0}
+#home .welcome h2{color:#ffd54a;font-size:24px}
+#home .welcome p{margin:6px 0 0;opacity:.92}
+#home .searchrow{display:flex;gap:8px;align-items:stretch}
+#home .searchrow input{flex:1;margin:7px 0;background:#fff!important;color:#173d29!important}
+#home .searchrow button{flex:0 0 84px}
+#home .tile{background:#fff!important;color:#173d29!important;min-height:86px;font-size:17px;box-shadow:0 8px 20px #0004}
+#home h3{margin:20px 2px 10px}
 
-#ohWelcome .panel{background:#fff;color:#18352c;max-width:520px;margin:24px auto 0;text-align:start;box-shadow:0 8px 24px #003b2b22}
-#ohWelcome .panel h2,#ohWelcome .panel label{color:#18352c}
-#ohLogoutArea{display:none;max-width:900px;margin:12px auto;padding:10px;gap:10px;align-items:center;justify-content:flex-end}
-body.oh-signed-in #ohLogoutArea{display:flex}
-#ohLogoutArea .status{margin:0}
-</style>
+/* design like reference: light screens, dark splash/login/about */
+.screen{background:#f3f7f3;color:#173d29}
+#splash,#login,#signup,#forgot,#about{background:radial-gradient(circle at 50% 0,#176b3a,#062b18 65%);color:#fff}
+#home .top,#posts .top{color:#0d5c2e}
+.back{background:#e3f2e7;color:#0d5c2e}
+h2{color:inherit}
+input,select,textarea{background:#fff!important;color:#173d29!important;border:1px solid #cfddd2}
+.card,.listbtn{border:1px solid #e0eae2;box-shadow:0 4px 14px #173d2914}
+nav{background:#fffffff5;border-top:1px solid #dfe9e1;box-shadow:0 -4px 18px #173d2918}
+nav button{color:#55705f}
+#home .welcome{padding:0;overflow:hidden;background:#fff;border:0;text-align:right}
+#home .welcome img{width:100%;height:165px;object-fit:cover;border-radius:0}
+#home .welcome .loc{padding:10px 14px;font-weight:800;color:#0d5c2e}
+#home #cats{grid-template-columns:repeat(4,1fr);gap:9px}
+#home .tile{min-height:76px;padding:12px 2px;font-size:13px;border-radius:16px;line-height:1.9}
+#home h3{color:#173d29}
+.msg{border:1px solid #e0eae2}
 
-<style id="one-human-modern-theme">
-:root {
-  --green:#087f5b;
-  --green-dark:#065f46;
-  --green-soft:#e8f6ef;
-  --ink:#172b24;
-  --muted:#718078;
-  --surface:#ffffff;
-  --page:#f4f8f5;
-  --line:#e4ece7;
-  --shadow:0 8px 28px rgba(16,65,43,.07);
-}
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  background:var(--page);
-  color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-button,input,textarea,select { font:inherit; }
-button {
-  cursor:pointer;
-  transition:transform .18s,background .18s,box-shadow .18s;
-}
-button:active { transform:scale(.98); }
-.hero {
-  position:relative;
-  overflow:hidden;
-  padding:54px 22px 46px;
-  text-align:center;
-  color:white;
-  background:linear-gradient(135deg,#075e46 0%,#07845e 55%,#25a879 100%);
-  border-radius:0 0 30px 30px;
-}
-.hero:before,.hero:after {
-  content:"";
-  position:absolute;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:50%;
-  pointer-events:none;
-}
-.hero:before { width:230px;height:230px;top:-125px;left:-65px; }
-.hero:after { width:180px;height:180px;bottom:-115px;right:-35px; }
-.hero h1 {
-  position:relative;
-  margin:0 auto 10px;
-  font-size:clamp(30px,7vw,46px);
-  line-height:1.2;
-  font-weight:850;
-  letter-spacing:-1px;
-}
-.hero p {
-  position:relative;
-  max-width:570px;
-  margin:0 auto;
-  color:rgba(255,255,255,.88);
-  font-size:15px;
-}
-.container {
-  width:min(100% - 28px,760px);
-  margin:24px auto 48px;
-}
-.panel {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:22px;
-  margin-bottom:18px;
-  box-shadow:var(--shadow);
-}
-.panel h2 {
-  margin:0 0 18px;
-  font-size:21px;
-  font-weight:800;
-}
-.field { margin-bottom:16px; }
-.field label {
-  display:block;
-  margin-bottom:7px;
-  color:#34483e;
-  font-weight:700;
-  font-size:14px;
-}
-.field input,.field textarea,.field select,
-input,textarea,select {
-  max-width:100%;
-}
-.field input,.field textarea,.field select,
-#search,.panel input,.panel textarea,.panel select {
-  width:100%;
-  min-height:49px;
-  padding:12px 14px;
-  border:1px solid #dce7df;
-  border-radius:13px;
-  background:#fbfdfb;
-  color:var(--ink);
-  outline:none;
-  transition:border .2s,box-shadow .2s;
-}
-.field textarea,.panel textarea { min-height:115px;resize:vertical; }
-.field input:focus,.field textarea:focus,.field select:focus,
-.panel input:focus,.panel textarea:focus,.panel select:focus {
-  border-color:var(--green);
-  box-shadow:0 0 0 3px rgba(8,127,91,.11);
-}
-.auth-buttons,.actions {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-  margin-top:15px;
-}
-button {
-  min-height:46px;
-  padding:11px 17px;
-  border:0;
-  border-radius:13px;
-  background:var(--green);
-  color:white;
-  font-weight:750;
-}
-button:hover { background:var(--green-dark); }
-button.secondary {
-  background:var(--green-soft);
-  color:var(--green-dark);
-}
-button.secondary:hover { background:#d7eee1; }
-#forgotBtn {
-  width:100%;
-  min-height:40px;
-  background:transparent;
-  color:var(--green);
-  text-decoration:underline;
-  text-underline-offset:4px;
-}
-#logoutBtn { width:100%; }
-.actions { margin:20px 0; }
-.action {
-  min-height:76px;
-  border-radius:18px;
-  font-size:16px;
-  box-shadow:0 5px 15px rgba(8,127,91,.12);
-}
-.action.need { background:#087f5b;color:white; }
-.action.offer { background:#e5f5ec;color:#08734f; }
-.action.offer:hover { background:#d4efdf; }
-.status {
-  margin:15px 0 0;
-  color:var(--muted);
-  font-size:14px;
-  text-align:center;
-}
-#footer {
-  padding:25px 15px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-.panel button { max-width:100%; }
-#toast { max-width:90%; }
-@media(max-width:480px) {
-  .hero { padding:42px 18px 36px; }
-  .container { width:calc(100% - 22px);margin-top:17px; }
-  .panel { padding:17px;border-radius:18px; }
-  .auth-buttons,.actions { gap:8px; }
-  .auth-buttons button { padding:10px 8px;font-size:14px; }
-  .action { font-size:14px;min-height:68px;padding:9px; }
-}
-</style>
+#landmark{height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:linear-gradient(160deg,#0d8a3e,#083d20)}
+#landmark .big{font-size:64px;line-height:1.1}
+#landmark b{font-size:22px;text-shadow:0 2px 8px #0008}
+#landmark span{opacity:.95}
 
+#landmark{position:relative;overflow:hidden}
+#lmPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#landmark .shade{position:absolute;inset:0;background:linear-gradient(transparent 35%,#000a)}
+#landmark b,#landmark span{position:relative;z-index:2}
+#landmark .big{display:none}
 
-<style id="one-human-welcome-flow">
-#ohWelcome{display:none;margin:20px auto 24px;padding:32px 22px;text-align:center;background:linear-gradient(145deg,#087f5b,#16a878);color:white;border-radius:24px;box-shadow:0 12px 30px #087f5b22}
-body:not(.oh-signed-in) #ohWelcome{display:block}
-body:not(.oh-signed-in) #headline,body:not(.oh-signed-in) #intro,body:not(.oh-signed-in) .actions,body:not(.oh-signed-in) #formPanel,body:not(.oh-signed-in) #feedTitle,body:not(.oh-signed-in) #searchInput,body:not(.oh-signed-in) #filter,body:not(.oh-signed-in) #postsList,body:not(.oh-signed-in) #footer{display:none!important}
-#ohWelcome h1{font-size:32px;margin:0 0 12px;color:white}
-#ohWelcome p{font-size:16px;line-height:1.8;margin:8px 0}
-#ohWelcome .oh-tagline{font-size:20px;font-weight:700}
-</style>
+#posts{background:#eef3ee;padding:0 0 90px}
+.postsHead{background:linear-gradient(180deg,#063d1e,#052e16);padding:18px 16px 16px;border-radius:0 0 22px 22px}
+.postsHead h2{color:#fff;text-align:center;margin:0 0 14px;font-size:26px}
+.postsHead .row{gap:10px}
+.postsHead .btn{flex:1;border-radius:14px;background:transparent;border:1.5px solid #2e7d4f;color:#fff;padding:11px}
+.postsHead .btn.on{background:#0d9a44;border-color:#0d9a44;font-weight:bold}
+#posts #search{margin:14px 16px 0;width:calc(100% - 32px);background:#fff;color:#111}
+#posts #catFilter{margin:10px 16px 0;width:calc(100% - 32px);background:#fff;color:#111}
+#postsList{padding:14px 12px}
+.pcard{background:#fff;color:#111;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px #0002;text-align:right}
+.pcard .toprow{display:flex;gap:12px;align-items:flex-start}
+.pthumb{width:92px;height:92px;flex:0 0 92px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(150deg,#dff3e4,#9fd3ae)}
+.pcard h3{margin:2px 0 6px;font-size:19px;color:#111}
+.pcard p{margin:0 0 6px;color:#444}
+.pcard .loc{color:#666;font-size:14px}
+.badge{display:inline-block;padding:3px 12px;border-radius:8px;font-size:13px;font-weight:bold;margin-bottom:6px}
+.badge.need{background:#fff3b0;color:#7a5c00}.badge.offer{background:#c9f2d4;color:#0d6b32}
+.pcard .botrow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;border-top:1px solid #eee;padding-top:10px}
+.pcard .counts{color:#333;font-size:15px;display:flex;gap:16px}
+.pcard .details{background:#0d9a44;color:#fff;border:0;border-radius:12px;padding:9px 20px;font-weight:bold;font-size:15px}
 
+.whiteScr{background:#f4f6f4;padding:0 0 100px;color:#111}
+.scrHead{background:linear-gradient(180deg,#063d1e,#052e16);color:#fff;padding:18px 16px;display:flex;align-items:center;justify-content:space-between;border-radius:0 0 20px 20px}
+.scrHead h2{margin:0;font-size:23px;color:#fff}
+.scrHead button{background:none;border:0;color:#fff;font-size:22px}
+.whiteScr .listbtn{background:#fff;color:#111;border:0;border-bottom:1px solid #e5e5e5;border-radius:0;margin:0;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;width:100%;font-size:17px;text-align:right}
+.detailCard{background:#fff;margin:14px;border-radius:18px;overflow:hidden;box-shadow:0 2px 12px #0002;text-align:right}
+.detailThumb{height:210px;display:flex;align-items:center;justify-content:center;font-size:110px;background:linear-gradient(150deg,#dff3e4,#7fc493)}
+.detailBody{padding:16px}.detailBody h3{font-size:24px;margin:8px 0;color:#111}.detailBody p{color:#444;line-height:1.8}
+.ownerRow{display:flex;align-items:center;gap:12px;margin:16px 0}.avatar{width:54px;height:54px;border-radius:50%;background:#dff3e4;display:flex;align-items:center;justify-content:center;font-size:28px;flex:0 0 54px}
+.detailBtns{display:flex;gap:12px}.detailBtns button{flex:1;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:bold;color:#fff}
+.chatRow{background:#fff;display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #e5e5e5;cursor:pointer;text-align:right}
+.chatRow b{color:#111}.chatRow p{margin:3px 0 0;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.chatRow time{margin-right:auto;color:#999;font-size:13px}
+#chatBox{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:55vh}
+.bubble{max-width:78%;padding:12px 16px;border-radius:18px;line-height:1.7;text-align:right}
+.bubble.mine{background:#0d9a44;color:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.theirs{background:#e8ece8;color:#111;align-self:flex-end;border-bottom-right-radius:4px}
+.chatInput{display:flex;gap:10px;padding:12px;align-items:center}
+.chatInput input{flex:1;background:#fff;color:#111;border:1px solid #ddd;border-radius:26px;padding:14px 18px;margin:0}
+.sendBtn{width:52px;height:52px;border-radius:50%;border:0;background:#0d9a44;color:#fff;font-size:22px;flex:0 0 52px}
+.profileTop{background:#fff;text-align:center;padding:24px 16px 16px}
+.profileTop .avatar{overflow:hidden;cursor:pointer;width:104px;height:104px;font-size:54px;margin:0 auto 10px;border:3px solid #0d9a44}
+.stats3{display:flex;background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:14px}
+.stats3 div{flex:1;text-align:center;padding:14px 4px;color:#555}.stats3 b{display:block;font-size:22px;color:#111}
+.switch{width:52px;height:30px;border-radius:20px;background:#0d9a44;position:relative;flex:0 0 52px}
+.switch:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.switch.off{background:#bbb}.switch.off:after{left:25px}
 
-<style id="oh-community-upgrade">
-body.oh-signed-in{padding-bottom:85px}
-body.oh-signed-in .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px auto}
-body.oh-signed-in .action{min-height:105px;border:1px solid #dcece4;border-radius:20px;background:#fff;box-shadow:0 5px 18px #123b2810;font-size:16px;font-weight:700;padding:18px}
-body.oh-signed-in .panel{border:1px solid #e3eee8;border-radius:20px;background:#fff;box-shadow:0 7px 24px #173d2910;padding:20px;margin:16px auto}
-body.oh-signed-in #postsList>*{background:#fff;border:1px solid #e1eee7;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #173d290b}
-#ohCommunityNav{display:none}
-body.oh-signed-in #ohCommunityNav{display:flex;position:fixed;z-index:999;bottom:0;left:0;right:0;justify-content:space-around;gap:5px;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #e0ebe5;box-shadow:0 -5px 20px #123b2810}
-#ohCommunityNav a{flex:1;text-align:center;text-decoration:none;color:#087f5b;font-size:12px;font-weight:700;padding:9px 2px;border-radius:12px}
-#ohCommunityNav a:active{background:#e7f5ed}
-@media(max-width:480px){body.oh-signed-in .panel{padding:15px;margin:12px auto}body.oh-signed-in .action{font-size:14px;min-height:90px;padding:12px}}
-</style>
+.whiteScr{background:#f4f6f4!important;color:#111!important}
+.whiteScr .listbtn,.profileTop,.stats3,.chatRow,.pcard,.detailCard{background:#fff!important;color:#111!important}
+.whiteScr input,.whiteScr select,#posts #search,#posts #catFilter{background:#fff!important;color:#111!important}
+#nav button.on{color:#0d8a3e!important;font-weight:bold}
 
+#nav button{border-radius:16px;transition:.2s}
+#nav button.on{background:#c9f2d4!important;color:#067a33!important;font-weight:800;box-shadow:0 0 14px #35e065aa,inset 0 0 0 2px #35e065}
+#nav button.on b{transform:scale(1.25);filter:drop-shadow(0 0 6px #35e065)}
+body.dark .whiteScr,body.dark .profileTop,body.dark .stats3{background:#0e2418!important;color:#eafff1}
+body.dark .listbtn{background:#14301f!important;color:#eafff1;border-color:#245c3a}
+body.dark .pcard,body.dark .detailCard,body.dark .chatRow{background:#14301f!important;color:#eafff1}
+body.dark .bubble.theirs{background:#245c3a;color:#fff}
+body.dark #nav{background:#0e2418;color:#eafff1}
+.infoTxt{padding:20px;line-height:2;font-size:17px}
+.infoTxt details{background:#fff;border-radius:14px;padding:14px;margin:10px 0;color:#111}
 
-<style id="oh-community-button-text-fix">
-body.oh-signed-in .actions .action{
- color:#087f5b !important;
- background:#ffffff !important;
- font-size:16px !important;
- font-weight:700 !important;
- text-align:center !important;
- white-space:normal !important;
- overflow:visible !important;
-}
-</style>
+/* ===== الوضع الليلي والنهاري ===== */
+body.dark{color-scheme:dark;background:#0b1510}
+body.dark .screen{background:radial-gradient(circle at 50% 0,#123524,#08130d 62%)}
+body.dark .whiteScr{background:#101a14!important;color:#eef7f0!important}
+body.dark .whiteScr .listbtn,body.dark .listbtn,body.dark .profileTop,body.dark .stats3,
+body.dark .chatRow,body.dark .pcard,body.dark .detailCard,body.dark .card{
+background:#1a2a20!important;color:#eef7f0!important;border-color:#2c4636!important;box-shadow:none}
+body.dark .pcard h3,body.dark .pcard b,body.dark .chatRow b,body.dark .stats3 b,
+body.dark .detailCard h2,body.dark .detailCard h3,body.dark h1,body.dark h2,body.dark h3{color:#fff!important}
+body.dark .pcard p,body.dark .pcard .loc,body.dark .pcard .counts,body.dark .chatRow p,
+body.dark .stats3 div,body.dark .infoTxt,body.dark .infoTxt p,body.dark details p{color:#c9d8ce!important}
+body.dark .pcard .botrow,body.dark .stats3{border-color:#2c4636!important}
+body.dark input,body.dark select,body.dark textarea,
+body.dark .whiteScr input,body.dark .whiteScr select,body.dark #posts #search,body.dark #posts #catFilter{
+background:#1a2a20!important;color:#fff!important;border:1px solid #2c4636!important}
+body.dark input::placeholder,body.dark textarea::placeholder{color:#9db3a5}
+body.dark .bubble.theirs{background:#2c4636!important;color:#fff!important}
+body.dark .chip{background:#234434!important;color:#9fe8b4!important}
+body.dark nav,body.dark #nav{background:#0d1a12!important;color:#eef7f0!important;border-top:1px solid #2c4636}
+body.dark nav button{color:#c9d8ce}
+body.dark .scrHead{background:#0d3d24!important;color:#fff!important}
+body.dark details{background:#1a2a20!important;color:#eef7f0!important;border-color:#2c4636!important}
+body.dark .commentRow,body.dark .cmt{background:#1a2a20!important;color:#eef7f0!important;border-color:#2c4636!important}
+body:not(.dark){color-scheme:light}
+</style></head><body><div id="toast"></div>
 
+<section id="splash" class="screen active" style="padding:0;position:relative;overflow:hidden"><img src="onehuman-splash.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></section>
 
-<style id="oh-final-design">
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+<section id="login" class="screen"><img class="logo" src="icon-512.png?v=44"><h2>مرحباً بك في ONE HUMAN</h2><p class="sub">معاً نبني عالماً أفضل</p>
+<input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email"><input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+<button class="btn" id="loginBtn">تسجيل الدخول</button><button class="btn goldb" onclick="goTo('signup')">إنشاء حساب جديد</button>
+<button class="btn ghost" onclick="goTo('forgot')">نسيت كلمة المرور؟</button>
+<div class="social"><button onclick="googleLogin()" style="background:#fff;color:#111;border:1px solid #ddd"><svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:-4px"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-6.6 0-12-5.4-12-12 0-1.3.2-2.6.7-3.8L6.3 14.7C4.9 17.5 4 20.6 4 24c0 11 9 20 20 20z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Google</button><button onclick="later('Facebook')" style="background:#1877F2;color:#fff"><span style="font-size:20px;font-weight:900;vertical-align:-2px">f</span> Facebook</button></div></section>
 
-:root {
- --oh-green:#087f5b;
- --oh-dark:#075b43;
- --oh-light:#eaf6ef;
- --oh-bg:#f7faf8;
-}
-body {
- font-family:'Cairo','Poppins',sans-serif!important;
- background:var(--oh-bg);
- color:#18352c;
-}
-body:lang(en),body:lang(en) * {
- font-family:'Poppins','Cairo',sans-serif!important;
-}
-h1,h2,h3,button,label {
- font-family:'Cairo','Poppins',sans-serif;
-}
-#ohWelcome {
- background:transparent;
- border-radius:0;
- padding:0;
- margin:10px auto 24px;
-}
-#ohWelcome .panel {
- border-radius:20px;
-}
-#ohWelcome .auth-buttons button,
-#ohWelcome #forgotBtn {
- min-height:48px;
- border-radius:13px;
-}
-body.oh-signed-in .panel {
- border-radius:20px;
- box-shadow:0 6px 22px #173d2910;
-}
-body.oh-signed-in .actions .action {
- border-radius:19px;
- min-height:105px;
-}
-#ohCommunityNav {
- padding-bottom:calc(12px + env(safe-area-inset-bottom));
-}
-#ohSplash {
- position:fixed;
- inset:0;
- z-index:10000;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
- padding:25px;
- color:white;
- background:linear-gradient(145deg,#064e3b,#087f5b 55%,#19a879);
- opacity:1;
- transition:opacity .7s ease,visibility .7s ease;
-}
-#ohSplash.ohSplashHide {
- opacity:0;
- visibility:hidden;
- pointer-events:none;
-}
-#ohSplash .ohLogo {
- width:min(78vw,310px);
- height:auto;
- object-fit:contain;
- margin-bottom:22px;
- animation:ohLogoIn 1.3s ease both;
-}
-#ohSplash .ohWelcomeCard {
- width:min(92%,440px);
- padding:24px 18px;
- border:1px solid rgba(230,196,112,.8);
- border-radius:24px;
- background:linear-gradient(145deg,#087f5b,#0b684d);
- box-shadow:0 14px 35px rgba(0,0,0,.2);
- animation:ohTextIn 1.8s ease both;
-}
-#ohSplash .ohLine {
- width:65px;
- height:4px;
- border-radius:10px;
- background:#b9f5d2;
- margin:18px auto;
- animation:ohLineIn 1.5s ease both;
-}
-#ohSplash .ohMessage {
- font-family:'Cairo',sans-serif;
- font-size:clamp(17px,4.5vw,23px);
- font-weight:700;
- line-height:1.9;
- animation:ohTextIn 2s ease both;
-}
-#ohSplash .ohEnglish {
- font-family:'Poppins',sans-serif;
- font-size:14px;
- margin-top:12px;
- opacity:.9;
- animation:ohTextIn 2.4s ease both;
-}
-#ohSplash .ohFooter {
- position:absolute;
- bottom:35px;
- font-size:11px;
- opacity:.7;
- letter-spacing:2px;
-}
-@keyframes ohLogoIn {
- from{opacity:0;transform:translateY(20px) scale(.94)}
- to{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes ohTextIn {
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
-@keyframes ohLineIn {
- from{width:0;opacity:0}
- to{width:65px;opacity:1}
-}
-@media(max-width:480px) {
- body.oh-signed-in .panel{padding:15px}
- body.oh-signed-in .actions .action{min-height:90px}
-}
-@media(prefers-reduced-motion:reduce) {
- #ohSplash *{animation:none!important}
- #ohSplash{transition:none}
-}
-</style>
+<section id="signup" class="screen"><div class="top"><button class="back" onclick="goTo('login')">رجوع</button><h2>إنشاء حساب</h2><span></span></div>
+<img class="logo" src="icon-512.png?v=44"><input id="suEmail" type="email" placeholder="البريد الإلكتروني"><input id="suPassword" type="password" placeholder="كلمة مرور جديدة">
+<button class="btn" id="signupBtn">إنشاء الحساب</button></section>
 
-</head>
-<body>
+<section id="forgot" class="screen"><div class="top"><button class="back" onclick="goTo('login')">رجوع</button><h2>استعادة كلمة المرور</h2><span></span></div>
+<img class="logo" src="icon-512.png?v=44"><p class="sub">اكتب بريدك وسنرسل لك رابط الاستعادة</p>
+<input id="fgEmail" type="email" placeholder="البريد الإلكتروني"><button class="btn" id="forgotBtn">إرسال رابط الاستعادة</button></section>
 
-<header>
-<div class="logo"><img src="onehuman-logo.png" alt="ONE HUMAN"></div>
-<button class="lang" id="langBtn">English</button>
-</header>
+<section id="home" class="screen"><div class="top"><b>ONE HUMAN</b><span><button class="back" onclick="openInbox()">🔔<b id="notifBadge" style="color:#ffd54a"></b></button> <button class="back" onclick="goTo('settings')">⚙️</button></span></div>
+<div class="welcome"><div id="landmark"><img id="lmPhoto" alt="معلم الدولة" onerror="this.style.display='none'"><div class="shade"></div><div class="big" id="lmIcon">🔺</div><b id="lmName">أهرامات مروي</b><span id="lmCountry">🇸🇩 السودان</span></div><div class="loc">📍 اختر الدولة</div><select id="countrySel" onchange="setCountry(this.value)" style="margin:0 14px 14px;width:calc(100% - 28px)"></select><div id="countryInfo" style="text-align:center;padding:0 14px 12px;font-weight:bold"></div></div>
+<div class="row"><button class="btn" onclick="openPublish('offer')">🤲 أستطيع المساعدة</button><button class="btn goldb" onclick="openPublish('need')">🤝 أحتاج إلى المساعدة</button></div>
+<div class="searchrow"><input id="homeSearch" placeholder="ابحث عن مساعدة أو منشور..."><button class="btn" onclick="searchFromHome()">بحث</button></div>
+<h3>التصنيفات</h3><div class="grid" id="cats"></div><h3>أحدث المنشورات</h3><div id="homePosts"></div></section>
 
-<section class="hero">
-<img class="hero-logo" src="onehuman-intro.png" alt="ONE HUMAN - إنسان يساعد إنساناً">
-<h1 id="headline">إنسان يساعد إنساناً</h1>
-<p id="intro">كل إنسان لديه شيء يقدمه، وكل إنسان قد يحتاج إلى مساعدة. هنا نلتقي لنبني مجتمعاً أكثر تعاوناً.</p>
-</section>
+<section id="posts" class="screen"><div class="postsHead"><h2>🔍 المنشورات</h2>
+<div class="row"><button class="btn on" id="fAll" onclick="setFilter('all')">الكل</button><button class="btn" id="fNeed" onclick="setFilter('need')">أحتاج</button><button class="btn" id="fOffer" onclick="setFilter('offer')">أستطيع</button></div></div><input id="search" placeholder="بحث...">
+<select id="catFilter"><option value="">كل التصنيفات</option></select><div id="postsList">جارٍ التحميل...</div></section>
 
-<main class="container">
+<section id="publish" class="screen"><div class="top"><button class="back" onclick="goTo('home')">رجوع</button><h2 id="publishTitle">منشور جديد</h2><span></span></div>
+<form id="postForm"><input id="pTitle" placeholder="العنوان" required><select id="pCategory"></select>
+<textarea id="pDesc" rows="5" placeholder="اكتب التفاصيل" required></textarea><input id="pLocation" placeholder="المكان">
+<input id="pCountry" placeholder="الدولة" value="السودان"><button class="btn">نشر المنشور</button></form></section>
 
-<section class="panel">
-<h2 id="accountTitle">حسابك</h2>
-<div class="field">
-<label id="emailLabel" for="email">البريد الإلكتروني</label>
-<input id="email" type="email" autocomplete="email" placeholder="name@example.com">
-</div>
-<div class="field">
-<label id="passwordLabel" for="password">كلمة المرور</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
-</div>
-<button id="forgotBtn" type="button" class="secondary" style="margin-top:8px">نسيت كلمة المرور؟</button>
-<div class="auth-buttons">
-<button id="signupBtn">إنشاء حساب</button>
-<button id="loginBtn" class="secondary">تسجيل الدخول</button>
-</div>
-<button id="logoutBtn" class="submit" style="margin-top:10px" hidden>تسجيل الخروج</button>
-<p class="status" id="authStatus">سجّل الدخول أو أنشئ حساباً للمشاركة.</p>
-</section>
+<section id="details" class="screen whiteScr"><div class="scrHead"><button onclick="sharePost()">🔗</button><h2>تفاصيل المنشور</h2><button onclick="goTo('posts')">←</button></div><div id="detailBox"></div></section>
 
-<div class="actions">
-<button class="action need" id="needBtn">🤝 أحتاج إلى مساعدة</button>
-<button class="action offer" id="offerBtn">💚 أستطيع المساعدة</button>
-</div>
+<section id="commentsPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>💬 التعليقات</h2><button onclick="goTo('details')">←</button></div>
+<div id="commentsBox" style="padding:14px"></div></section>
+<section id="messages" class="screen whiteScr"><div class="scrHead"><span></span><h2>الرسائل</h2><span></span></div><input id="chatSearch" placeholder="🔍 ابحث في الرسائل..." style="margin:14px;width:calc(100% - 28px);background:#fff;color:#111" oninput="renderChats()"><div id="chatList"></div></section>
+<section id="chat" class="screen whiteScr"><div class="scrHead"><span></span><h2 id="chatTitle">المحادثة</h2><button onclick="goTo('messages')">←</button></div><div id="chatBox"></div><div class="chatInput"><button class="sendBtn" onclick="sendChat()">➤</button><input id="chatText" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendChat()"><button type="button" onclick="document.getElementById('photoInput').click()" style="background:#e6f6ec;border:2px solid #0d9a44;border-radius:50%;width:52px;height:52px;font-size:24px;flex:0 0 52px">📎</button></div></section>
 
-<section class="panel" id="formPanel" hidden>
-<h2 id="formTitle">انشر طلب مساعدة</h2>
-<form id="postForm">
-<div class="field">
-<label id="titleLabel" for="postTitle">عنوان المنشور</label>
-<input id="postTitle" maxlength="80" required>
-</div>
-<div class="field">
-<label id="categoryLabel" for="category">التصنيف</label>
-<select id="category" required>
-<option value="education">التعليم</option>
-<option value="work">العمل والفرص</option>
-<option value="health">الصحة</option>
-<option value="skills">المهارات والخدمات</option>
-<option value="community">مساعدة مجتمعية أخرى</option>
-<option value="food">الطعام والاحتياجات الأساسية</option>
-<option value="housing">السكن والمأوى</option>
-<option value="transport">النقل والمواصلات</option>
-</select>
-</div>
-<div class="field">
-<label id="descriptionLabel" for="description">التفاصيل</label>
-<textarea id="description" maxlength="1000" required></textarea>
-</div>
-<div class="field">
-<label id="postLanguageLabel" for="postLanguage">لغة المنشور</label>
-<select id="postLanguage">
-<option value="ar">العربية</option>
-<option value="en">English</option>
-</select>
-</div>
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="attachPhoto(this)">
+<div id="photoMenu" style="display:none;position:fixed;inset:0;background:#0008;z-index:200;align-items:flex-end;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+<div style="background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px">
+<button class="btn" onclick="document.getElementById('photoMenu').style.display='none';document.getElementById('avatarInput').click()">📷 تغيير الصورة</button>
+<button class="btn" style="background:#c62828;margin-top:10px" onclick="removeAvatar()">🗑️ حذف الصورة</button>
+<button class="btn ghost" style="margin-top:10px;color:#111;border:2px solid #ccc" onclick="document.getElementById('photoMenu').style.display='none'">إلغاء</button>
+</div></div>
+<section id="settings" class="screen whiteScr"><div class="scrHead"><span></span><h2>الإعدادات</h2><button onclick="goTo('home')">←</button></div>
+<button class="listbtn" onclick="goTo('langPage')"><span>🌐 لغة التطبيق</span><span>‹</span></button>
+<button class="listbtn" onclick="goTo('notifPage')"><span>🔔 الإشعارات</span><span class="switch" id="notifSwitch"></span></button>
+<button class="listbtn" onclick="goTo('privacyPage')"><span>🛡️ الخصوصية والأمان</span><span>‹</span></button>
+<button class="listbtn" onclick="goTo('themePage')"><span>🌙 مظهر التطبيق</span><span>‹</span></button>
+<button class="listbtn" onclick="goTo('helpPage')"><span>🎧 مساعدة ودعم</span><span>‹</span></button>
+<button class="listbtn" onclick="goTo('policyPage')"><span>🛡️ سياسة الخصوصية</span><span>‹</span></button>
+<button class="listbtn" onclick="goTo('termsPage')"><span>📄 شروط الاستخدام</span><span>‹</span></button>
+<button class="listbtn" onclick="goTo('about')"><span>ℹ️ حول التطبيق</span><span>‹</span></button>
+<button class="listbtn" id="ownerBtn" style="display:none" onclick="openOwner()"><span>👑 لوحة المالك: البلاغات</span><span>‹</span></button>
+<div style="padding:18px"><button class="btn goldb" id="logoutBtn">تسجيل الخروج</button></div></section>
 
-<div class="field">
-<label for="postCountry">الدولة / Country</label>
-<select id="postCountry">
-<option value="">اختر الدولة / Select country</option>
-<option value="Sudan">🇸🇩 السودان / Sudan</option>
-<option value="Egypt">🇪🇬 مصر / Egypt</option>
-<option value="Tunisia">🇹🇳 تونس / Tunisia</option>
-<option value="Algeria">🇩🇿 الجزائر / Algeria</option>
-<option value="South Sudan">🇸🇸 جنوب السودان / South Sudan</option>
-<option value="Kenya">🇰🇪 كينيا / Kenya</option>
-<option value="Saudi Arabia">🇸🇦 السعودية / Saudi Arabia</option>
-</select>
-</div>
+<section id="ownerPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>👑 لوحة المالك</h2><button onclick="goTo('settings')">←</button></div>
+<div class="infoTxt"><p>البلاغات فقط. لا تظهر هنا رسائل خاصة ولا بيانات مستخدمين.</p></div>
+<div id="reportsList" style="padding:14px"></div></section>
 
-<div class="field">
-<label id="locationLabel" for="location">المدينة أو المنطقة (اختياري)</label>
-<input id="location" maxlength="60">
-</div>
-<button class="submit" id="submitBtn" type="submit">نشر</button>
-<p class="notice" id="privacyNote">لا تكتب رقم هاتفك أو عنوان منزلك أو معلوماتك الشخصية الحساسة في المنشور العام.</p>
-</form>
-</section>
+<section id="inboxPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🔔 إشعاراتي</h2><button onclick="goTo('home')">←</button></div>
+<div id="inboxList" style="padding:14px"></div></section>
 
-<div class="feed-head">
-<h2 class="feed-title" id="feedTitle">🌍 مجتمعنا</h2>
-</div>
+<section id="langPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🌐 لغة التطبيق</h2><button onclick="goTo('settings')">←</button></div>
+<button class="listbtn" onclick="setLang('ar')"><span>🇸🇩 العربية</span><span id="langAr">✓</span></button>
+<button class="listbtn" onclick="setLang('en')"><span>🇬🇧 English</span><span id="langEn"></span></button>
+<div class="infoTxt"><p>تُحفظ اللغة وتُطبق على أزرار التطبيق وعناوينه.</p></div></section>
+<section id="notifPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🔔 الإشعارات</h2><button onclick="goTo('settings')">←</button></div>
+<button class="listbtn" onclick="toggleNotifKind('ohNotifMsg',this)"><span>💬 رسالة خاصة جديدة</span><span class="switch" id="swNotifMsg"></span></button>
+<button class="listbtn" onclick="toggleNotifKind('ohNotifComment',this)"><span>💬 تعليق على منشوري</span><span class="switch" id="swNotifComment"></span></button>
+<button class="listbtn" onclick="toggleNotifKind('ohNotifLike',this)"><span>❤️ إعجاب بمنشوري</span><span class="switch" id="swNotifLike"></span></button>
+<button class="listbtn" onclick="toggleNotifKind('ohNotifPost',this)"><span>📋 منشور جديد في دولتي</span><span class="switch" id="swNotifPost"></span></button>
+<div class="infoTxt"><p>يمكنك تشغيل كل نوع أو إيقافه على حدة، وسيُحفظ اختيارك.</p></div></section>
+<section id="privacyPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🛡️ الخصوصية والأمان</h2><button onclick="goTo('settings')">←</button></div>
+<button class="listbtn" onclick="togglePrivacy('ohShowPhoto',this)"><span>📷 إظهار صورتي في منشوراتي</span><span class="switch" id="swPhoto"></span></button>
+<button class="listbtn" onclick="togglePrivacy('ohShowName',this)"><span>👤 إظهار اسمي في منشوراتي</span><span class="switch" id="swName"></span></button>
+<button class="listbtn" onclick="toggleMsgWho(this)"><span>💬 من يستطيع مراسلتي على الخاص</span><b id="msgWho">الكل</b></button>
+<button class="listbtn" onclick="changePassword()"><span>🔑 تغيير كلمة المرور</span><span>‹</span></button>
+<button class="listbtn" onclick="toast('أنت مسجل الدخول من هذا الجهاز فقط 📱')"><span>📱 الأجهزة المسجلة</span><b>هذا الجهاز</b></button>
+<div class="infoTxt"><p>لا يظهر بريدك الإلكتروني للناس في المنشورات.</p>
+<p>كلمة المرور محفوظة لدى Firebase ولا نطلع عليها.</p>
+<p>إذا رأيت منشوراً مسيئاً فاضغط 🚩 إبلاغ في تفاصيله.</p></div></section>
+<section id="themePage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🌙 مظهر التطبيق</h2><button onclick="goTo('settings')">←</button></div>
+<div class="infoTxt"><p>اختر مظهر التطبيق، وسيُحفظ اختيارك ويُطبق على جميع الصفحات.</p></div>
+<button class="listbtn" onclick="setTheme('light')"><span>☀️ الوضع النهاري</span><span id="thLight">✓</span></button>
+<button class="listbtn" onclick="setTheme('dark')"><span>🌙 الوضع الليلي</span><span id="thDark"></span></button>
+<button class="listbtn" onclick="setTheme('auto')"><span>📱 حسب مظهر الهاتف</span><span id="thAuto"></span></button></section>
+<section id="helpPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🎧 مساعدة ودعم</h2><button onclick="goTo('settings')">←</button></div>
+<div class="infoTxt">
+<details><summary><b>كيف أنشر طلب مساعدة؟</b></summary><p>اضغط زر انشر في الأسفل، واختر أحتاج إلى المساعدة، واكتب العنوان والتفاصيل والمكان والدولة، ثم اضغط نشر المنشور.</p></details>
+<details><summary><b>كيف أعرض خدمتي؟</b></summary><p>من الصفحة الرئيسية اضغط أستطيع المساعدة، واكتب الخدمة التي تستطيع تقديمها ومكانك، وإذا كانت مجانية فاكتب ذلك في المنشور.</p></details>
+<details><summary><b>كيف أتواصل خاص؟</b></summary><p>افتح المنشور واضغط مراسلة لصاحبه، أو اكتب تعليقاً عاماً واضغط مراسلة خاصة أسفل تعليق أي مستخدم.</p></details>
+<details><summary><b>كيف أغيّر صورتي واسمي؟</b></summary><p>ملفي ← تعديل الملف الشخصي ← تغيير الصورة، واكتب اسمك واضغط حفظ.</p></details>
+<details><summary><b>كيف أحذف منشوري أو حسابي؟</b></summary><p>المنشور: افتحه واضغط حذف منشوري. الحساب: ملفي ← حذف الحساب، وسيُطلب منك إدخال كلمة المرور للتأكيد.</p></details>
+<details><summary><b>ماذا أفعل إذا أساء إليّ شخص أو احتال عليّ؟</b></summary><p>اضغط إبلاغ في تفاصيل المنشور، ولا تدفع مبلغاً مقدماً لشخص لا تعرفه، وأبلغنا عبر رسائل الدعم.</p></details>
+<button class="btn" onclick="goTo('messages')">💬 مراسلة الدعم</button></div></section>
+<section id="policyPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🛡️ سياسة الخصوصية</h2><button onclick="goTo('settings')">←</button></div>
+<div class="infoTxt">
+<p><b>ما الذي نجمعه؟</b><br>بريدك الإلكتروني واسمك وصورتك ودولتك ومنشوراتك وتعليقاتك وإعجابك ورسائلك.</p>
+<p><b>لماذا نجمعه؟</b><br>لكي يعمل حسابك، ويتعرف عليك الناس ويتواصلوا معك في المساعدة والخدمات.</p>
+<p><b>ما الذي يظهر للناس؟</b><br>يظهر اسمك وصورتك مع منشوراتك وتعليقاتك، ويمكنك إخفاؤهما من الخصوصية والأمان. لا يظهر بريدك الإلكتروني للناس.</p>
+<p><b>الرسائل الخاصة</b><br>بينك وبين الطرف الآخر فقط، ولا تظهر في التعليقات العامة.</p>
+<p><b>بياناتك ليست للبيع</b><br>لا نبيع بياناتك ولا نشاركها لأغراض الإعلانات.</p>
+<p><b>حقك</b><br>يمكنك تعديل اسمك وصورتك وحذف منشورك وحذف حسابك وبياناتك من صفحة ملفي في أي وقت.</p>
+</div></section>
+<section id="termsPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>📄 شروط الاستخدام</h2><button onclick="goTo('settings')">←</button></div>
+<div class="infoTxt">
+<p><b>أولاً: ما الغرض من هذا التطبيق</b><br>ONE HUMAN منصة مساعدة وخدمات بين الناس: تطلب مساعدة أو تعرض خدمة تستطيع تقديمها. النقاش العام في التعليقات، والاتفاق الخاص في المحادثة.</p>
+<p><b>ثانياً: كيفية استخدامه</b><br>سجّل باسمك وصورتك الحقيقيين لتعزيز الثقة. اكتب منشورك بوضوح: ما الذي تحتاجه أو ما الذي تقدمه، مع المكان والدولة. اتفق على التفاصيل في المحادثة الخاصة قبل بدء الخدمة.</p>
+<p><b>ثالثاً: الحدود والممنوعات</b><br>ممنوع النصب وطلب المال بالخداع. ممنوع الإساءة والتهديد والتحرش في التعليقات والخاص. ممنوع نشر صورة أو رقم أو عنوان شخص آخر دون إذنه. ممنوع الخدمات المخالفة للقانون. ممنوع الحسابات الوهمية وانتحال شخصية غيرك. ممنوع الإعلانات العشوائية وتكرار نفس المنشور.</p>
+<p><b>رابعاً: المال والخدمات</b><br>التطبيق وسيط للتعارف فقط، وليس طرفاً في الاتفاق بين المستخدمين. اتفق على السعر قبل الخدمة، ولا تدفع مبلغاً مقدماً لشخص لا تعرفه. إذا كانت الخدمة مجانية فاكتب ذلك في منشورك.</p>
+<p><b>خامساً: المقابلة والأمان</b><br>قابل في مكان عام، وأخبر شخصاً قريباً منك بمكانك. لا تشارك عنوان منزلك في التعليقات العامة.</p>
+<p><b>سادساً: البلاغ والعقوبة</b><br>إذا وجدت منشوراً أو تعليقاً مسيئاً فاضغط إبلاغ. المخالفة الأولى: حذف المحتوى، والتكرار: إيقاف الحساب، والاحتيال: حذف نهائي.</p>
+<p><b>سابعاً: حذف الحساب</b><br>يمكنك حذف حسابك من صفحة ملفي في أي وقت، وستُحذف منشوراتك معه.</p>
+</div></section>
+<section id="profile" class="screen whiteScr"><div class="scrHead"><span></span><h2>ملفي الشخصي</h2><button onclick="goTo('settings')">⚙️</button></div>
+<div class="profileTop"><div class="avatar" id="profileAvatar" onclick="photoMenu()">👤</div>
+<input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="setAvatar(this)"><b id="profileName" style="display:block;font-size:21px"></b><b id="profileEmail" style="font-size:19px"></b><p id="profileStats" style="color:#777"></p></div>
+<div class="stats3"><div><b id="stPosts">0</b>منشوراتي</div><div><b id="stNeed">0</b>طلباتي</div><div><b id="stOffer">0</b>مساعداتي</div></div>
+<button class="listbtn" onclick="openEditProfile()"><span>👤 تعديل الملف الشخصي</span><span>‹</span></button>
+<button class="listbtn" onclick="myPosts()"><span>💼 طلباتي ومساعداتي</span><span>‹</span></button>
+<button class="listbtn" onclick="openTrust()"><span>⭐ تقييم الثقة</span><span>‹</span></button>
+<button class="listbtn" onclick="showFavs()"><span>💚 المفضلة</span><span>‹</span></button>
+<button class="listbtn" onclick="goTo('messages')"><span>💬 رسائلي</span><span>‹</span></button>
+<button class="listbtn" style="color:#c62828" onclick="deleteAccount()"><span>🗑️ حذف الحساب</span><span>‹</span></button></section>
 
-<input class="search" id="searchInput" placeholder="ابحث في الطلبات والمساعدات...">
+<section id="editProfile" class="screen whiteScr"><div class="scrHead"><span></span><h2>تعديل الملف الشخصي</h2><button onclick="goTo('profile')">←</button></div>
+<div style="padding:18px;text-align:center">
+<div class="avatar" id="epAvatar" style="width:110px;height:110px;font-size:56px;margin:0 auto 12px;border:3px solid #0d9a44;overflow:hidden">👤</div>
+<button type="button" class="btn goldb" onclick="document.getElementById('avatarInput').click()">📷 تغيير الصورة</button>
+<div style="text-align:right;margin-top:14px"><label>الاسم</label><input id="epName" placeholder="اسمك" style="background:#fff;color:#111">
+<label>الدولة</label><input id="epCountry" placeholder="الدولة" style="background:#fff;color:#111">
+<button class="btn" onclick="saveProfile()">حفظ</button></div></div></section>
+<section id="favs" class="screen whiteScr"><div class="scrHead"><span></span><h2>💚 المفضلة</h2><button onclick="goTo('profile')">←</button></div><div id="favList" style="padding:14px"></div></section>
+<section id="trust" class="screen whiteScr"><div class="scrHead"><span></span><h2>⭐ تقييم الثقة</h2><button onclick="goTo('profile')">←</button></div>
+<div class="detailCard"><div class="detailBody" id="trustBox"></div></div></section>
+<section id="about" class="screen"><img class="logo" src="icon-512.png?v=44"><h1>ONE HUMAN</h1>
+<p class="sub">إنسان يساعد إنساناً<br>One World. One Humanity.<br><br>منصة مساعدة وخدمات بين الناس.<br>تبدأ من السودان وتكبر للعالم، مساعدة بلا حدود.<br>الإصدار 1.0.0</p>
+<button class="btn" onclick="goTo('messages')">اتصل بنا</button><button class="btn ghost" onclick="goTo('settings')">رجوع للإعدادات</button></section>
 
-<div class="field" style="margin-top:12px">
-<select id="filter">
-<option value="all">جميع المنشورات</option>
-<option value="need">طلبات المساعدة</option>
-<option value="offer">عروض المساعدة</option>
-</select>
-</div>
+<nav id="nav"><button data-nav="home" onclick="goTo('home')"><b>🏠</b>الرئيسية</button><button data-nav="posts" onclick="goTo('posts')"><b>📋</b>المنشورات</button><button data-nav="publish" onclick="openPublish('need')"><b>➕</b>انشر</button><button data-nav="messages" onclick="goTo('messages')"><b>💬</b>الرسائل</button><button data-nav="profile" onclick="goTo('profile')"><b>👤</b>ملفي</button></nav>
 
-<div class="field" style="margin-top:12px">
-<select id="categoryFilter">
-<option value="all">كل المجالات</option>
-<option value="education">التعليم</option>
-<option value="work">العمل والفرص</option>
-<option value="health">الصحة</option>
-<option value="skills">المهارات والخدمات</option>
-<option value="community">مساعدة مجتمعية أخرى</option>
-<option value="food">الطعام والاحتياجات الأساسية</option>
-<option value="housing">السكن والمأوى</option>
-<option value="transport">النقل والمواصلات</option>
-</select>
-</div>
+<script>
+let filter='all',cat='',posts=[],currentUser=null,currentPost=null,formType='need';
+const $=id=>document.getElementById(id);
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===id));scrollTo(0,0)}
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3500)}
+function later(n){toast(n+' سيُفعّل فيما بعد، استعمل البريد الآن')}
+const CATS=['تعليم','صحة','غذاء','سكن','عمل','نقل','ملابس','أخرى'];
+$('cats').innerHTML=CATS.map(c=>`<button class="tile" onclick="openCat('${c}')">${({تعليم:'📚',صحة:'❤️',غذاء:'🍞',سكن:'🏠',عمل:'💼',نقل:'🚗',أخرى:'🤝'}[c]||'🤝')}<br>${c}</button>`).join('');
+$('pCategory').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+$('catFilter').innerHTML='<option value="">كل التصنيفات</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+function openCat(c){cat=c;$('catFilter').value=c;goTo('posts');render()}
+function setFilter(f){filter=f;['All','Need','Offer'].forEach(k=>$('f'+k).classList.remove('on'));$('f'+(f==='all'?'All':f==='need'?'Need':'Offer')).classList.add('on');render()}
+function searchFromHome(){$('search').value=$('homeSearch').value;goTo('posts');render()}
+function openPublish(t){formType=t;$('publishTitle').textContent=t==='need'?'أحتاج إلى المساعدة':'أستطيع المساعدة';goTo('publish')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function isNeed(p){return /need|طلب|أحتاج|احتاج/.test(String(p.type||''))}
+const CATICON={'سكن':'🏠','غذاء':'📦','صحة':'❤️','تعليم':'📚','عمل':'💼','نقل':'🚗','ملابس':'👕','أخرى':'🤝'};
+let cloudLikes=[],cloudComments=[];
+let localLikes=JSON.parse(localStorage.getItem('ohLikes')||'[]');
+let localComments=JSON.parse(localStorage.getItem('ohComments')||'[]');
+function allLikes(){let m={};[...cloudLikes,...localLikes].forEach(l=>m[l.postId+'_'+l.uid]=l);return Object.values(m)}
+function allComments(){let m={};[...cloudComments,...localComments].forEach(c=>m[c.id]=c);
+return Object.values(m).sort((a,b)=>(a.ts||0)-(b.ts||0))}
+function likeCount(id){return allLikes().filter(l=>l.postId===id).length}
+function commentCount(id){return allComments().filter(c=>c.postId===id).length}
+function likedByMe(id){return currentUser&&allLikes().some(l=>l.postId===id&&l.uid===currentUser.uid)}
+function commentsHtml(id){let list=allComments().filter(c=>c.postId===id);
+return `<div class="detailCard" style="margin-top:14px"><div class="detailBody"><h3>💬 التعليقات (${list.length})</h3><p style="color:#777">النقاش العام هنا، وإذا احتجت إلى حديث خاص فاضغط مراسلة خاصة</p>
+${list.length?list.map(c=>`<div style="display:flex;gap:10px;margin:12px 0">
+<div style="width:40px;height:40px;border-radius:50%;overflow:hidden;background:#e6f6ec;border:2px solid #0d9a44;display:flex;align-items:center;justify-content:center;flex:0 0 40px">${c.photo?`<img src="${c.photo}" style="width:100%;height:100%;object-fit:cover">`:'👤'}</div>
+<div style="background:#f0f5f1;border-radius:14px;padding:10px 14px;flex:1"><b>${esc(c.name||'مستخدم')}</b><div>${esc(c.text)}</div>
+${currentUser&&c.uid===currentUser.uid?'':`<button onclick="startPrivateChat('${c.id}')" style="background:#0d9a44;color:#fff;border:0;border-radius:12px;padding:7px 14px;margin-top:8px;cursor:pointer">💬 مراسلة خاصة</button>`}
+</div></div>`).join(''):'<p style="color:#777">لا توجد تعليقات بعد، كن أول من يعلّق</p>'}
+<div style="display:flex;gap:8px;margin-top:12px"><input id="commentText" placeholder="اكتب تعليقك..." style="flex:1;margin:0;background:#fff;color:#111"
+onkeydown="if(event.key==='Enter')addComment('${id}')">
+<button class="btn" style="width:auto;padding:12px 22px" onclick="addComment('${id}')">إرسال</button></div>
+</div></div>`}
+function ownerOf(p){let mine=currentUser&&p.ownerUid===currentUser.uid;
+let uc=(window.userCache||{})[p.ownerUid]||{};return{name:p.ownerName||uc.name||(mine?(localStorage.getItem('ohName')||(currentUser.email||'').split('@')[0]):'')||(p.ownerEmail||'').split('@')[0]||'مستخدم ONE HUMAN',
+photo:(mine&&localStorage.getItem('ohShowPhoto')==='off')?'':(p.ownerPhoto||uc.photo||(mine?localStorage.getItem('ohAvatar'):'')||'')}}
+function card(p){let need=isNeed(p);let o=ownerOf(p);return `<div class="pcard">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+<div style="width:46px;height:46px;border-radius:50%;overflow:hidden;background:#e6f6ec;border:2px solid #0d9a44;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 46px">${o.photo?`<img src="${o.photo}" style="width:100%;height:100%;object-fit:cover">`:'👤'}</div>
+<b style="font-size:17px">${esc(o.name)}</b></div><div class="toprow"><div class="pthumb">${CATICON[p.category]||'🤝'}</div><div style="flex:1"><span class="badge ${need?'need':'offer'}">${need?'أحتاج':'أستطيع'}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="loc">📍 ${esc(p.location||'')}${p.location&&p.country?' - ':''}${esc(normCountry(p.country))}</div></div></div><div class="botrow"><button class="details" onclick="openPost('${p.id}')">عرض التفاصيل</button><div class="counts">
+<button onclick="toggleLike('${p.id}')" style="background:none;border:0;font-size:19px;cursor:pointer">${likedByMe(p.id)?'❤️':'🤍'} ${likeCount(p.id)}</button>
+<button onclick="openComments('${p.id}')" style="background:none;border:0;font-size:19px;cursor:pointer">💬 ${commentCount(p.id)}</button></div></div></div>`}
 
-<div class="field" style="margin-top:12px">
-<select id="countryFilter">
-<option value="all">كل الدول / All countries</option>
-<option value="Sudan">🇸🇩 السودان / Sudan</option>
-<option value="Egypt">🇪🇬 مصر / Egypt</option>
-<option value="Tunisia">🇹🇳 تونس / Tunisia</option>
-<option value="Algeria">🇩🇿 الجزائر / Algeria</option>
-<option value="South Sudan">🇸🇸 جنوب السودان / South Sudan</option>
-<option value="Kenya">🇰🇪 كينيا / Kenya</option>
-<option value="Saudi Arabia">🇸🇦 السعودية / Saudi Arabia</option>
-</select>
-</div>
+const LANDMARKS={'':['🌍','كل الدول','مساعدة بلا حدود','#0d8a3e','#083d20'],'السودان':['🔺','أهرامات مروي','🇸🇩 السودان','#c98a2d','#0d5c2e'],'مصر':['🔺','أهرامات الجيزة','🇪🇬 مصر','#d9a441','#7a4a12'],'السعودية':['🕋','الكعبة المشرفة','🇸🇦 السعودية','#0d5c2e','#042414'],'جنوب السودان':['🌊','النيل الأبيض، جوبا','🇸🇸 جنوب السودان','#2a7ab8','#0d5c2e'],'تشاد':['🏜️','جبال تيبستي','🇹🇩 تشاد','#c98a2d','#6b4512'],'تونس':['🏛️','مدرج الجم','🇹🇳 تونس','#c0392b','#7a1e12'],'ليبيا':['🏛️','قوس ماركوس أوريليوس','🇱🇾 ليبيا','#b87a2a','#5c3a12']};
 
-<div id="postsList"><div class="empty">جاري الاتصال...</div></div>
-</main>
-
-
-<nav id="ohCommunityNav" aria-label="Community navigation">
-<a href="#headline">🏠 الرئيسية</a>
-<a href="#formPanel">✍️ انشر</a>
-<a href="#postsList">🤝 المجتمع</a>
-<a href="#accountTitle">👤 الحساب</a>
-</nav>
-
-<footer id="footer">ONE HUMAN — عالم أفضل يبدأ بإنسان واحد.</footer>
-
+const PHOTOS={'السودان':'Sudan Meroe Pyramids 30sep2005.jpg','مصر':'All Gizah Pyramids.jpg','السعودية':['Kaaba.jpg','Kaaba (1) Makkah (Mecca).jpg','The Kaaba in Mecca, Saudi Arabia.jpg'],'جنوب السودان':'The White Nile (8651152492).jpg','تشاد':'Tibesti Mountains.jpg','تونس':'Amphi El Jem.jpg','ليبيا':['Arch Marcus Aurelius.jpeg','Arch of Marcus Aurelius - Libya 2.jpg','The Arch of Marcus Aurelius Libya- Tripoli 04.jpg']};
+let countrySel=localStorage.getItem('ohCountry')||'السودان';if(!(countrySel in LANDMARKS))countrySel='السودان';
+function setCountry(c){countrySel=c;localStorage.setItem('ohCountry',c);let L=LANDMARKS[c]||LANDMARKS[''];
+$('lmIcon').textContent=L[0];$('lmName').textContent=L[1];$('lmCountry').textContent=L[2];
+let ph=$('lmPhoto');let arr=PHOTOS[c]?[].concat(PHOTOS[c]):[];let idx=0;
+ph.onerror=()=>{idx++;if(idx<arr.length)ph.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(arr[idx])+'?width=900';else ph.style.display='none'};
+if(arr.length){ph.style.display='block';ph.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(arr[0])+'?width=900'}else ph.style.display='none';
+$('landmark').style.background=`linear-gradient(160deg,${L[3]},${L[4]})`;
+if(c)$('pCountry').value=c;render()}
+$('countrySel').innerHTML=Object.keys(LANDMARKS).map(c=>`<option value="${c}">${c||'🌍 كل الدول'}</option>`).join('');
+$('countrySel').value=countrySel;
+function normCountry(c){c=(c||'').trim();const M={'Sudan':'السودان','سودان':'السودان','Egypt':'مصر','South Sudan':'جنوب السودان','Chad':'تشاد','Tunisia':'تونس','Libya':'ليبيا','Saudi Arabia':'السعودية'};return M[c]||c}
+function render(){let q=($('search').value||'').trim();let list=posts.filter(p=>(filter==='all'||(filter==='need')===isNeed(p))&&(!cat||p.category===cat)&&(!countrySel||normCountry(p.country)===countrySel)&&(!q||JSON.stringify(p).includes(q)));
+$('countryInfo').textContent=countrySel?('منشورات '+countrySel+' فقط: '+list.length):('منشورات كل الدول: '+list.length);
+$('postsList').innerHTML=list.length?list.map(card).join(''):`<div class="card" style="background:#fff;color:#111">لا توجد منشورات مطابقة${countrySel?' في '+countrySel:''}.<br>اختر 🌍 كل الدول من الصفحة الرئيسية لعرض الجميع.</div>`;
+$('homePosts').innerHTML=list.slice(0,3).map(card).join('')||'<div class="card">لا توجد منشورات بعد</div>';
+if(currentUser){let mine=posts.filter(p=>p.ownerUid===currentUser.uid);
+$('profileStats').textContent='عضو في ONE HUMAN';
+$('stPosts').textContent=mine.length;$('stNeed').textContent=mine.filter(isNeed).length;$('stOffer').textContent=mine.filter(p=>!isNeed(p)).length}}
+$('search').oninput=render;$('catFilter').onchange=e=>{cat=e.target.value;render()};
+let favs=JSON.parse(localStorage.getItem('ohFavs')||'[]');
+function isFav(id){return favs.includes(id)}
+function toggleFav(id){favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('ohFavs',JSON.stringify(favs));
+toast(isFav(id)?'أُضيف إلى المفضلة 💚':'أُزيل من المفضلة');openPost(id)}
+function showFavs(){let list=posts.filter(p=>isFav(p.id));
+$('favList').innerHTML=list.length?list.map(card).join(''):'<div class="card" style="background:#fff;color:#555">ليست لديك عناصر مفضلة بعد. افتح أي منشور واضغط 💚</div>';goTo('favs')}
+function openEditProfile(){$('epName').value=localStorage.getItem('ohName')||'';$('epCountry').value=localStorage.getItem('ohCountry')||'';goTo('editProfile')}
+function saveProfile(){if(!$('epName').value.trim())return toast('اكتب اسمك أولاً');localStorage.setItem('ohName',$('epName').value.trim());localStorage.setItem('ohCountry',$('epCountry').value.trim());
+$('profileName').textContent=$('epName').value.trim();render();if(window.saveProfileCloud)saveProfileCloud();toast('تم حفظ الملف ✅');goTo('profile')}
+function openTrust(){let mine=currentUser?posts.filter(p=>p.ownerUid===currentUser.uid):[];
+$('trustBox').innerHTML=`<h3>لم يظهر تقييمك بعد</h3><p>يُحسب التقييم من تقييمات المستخدمين بعد أن تساعد أو تتلقى مساعدة.</p>
+<p>📝 منشوراتك: <b>${mine.length}</b></p><p>🤝 طلباتك: <b>${mine.filter(isNeed).length}</b></p><p>🤲 مساعداتك: <b>${mine.filter(p=>!isNeed(p)).length}</b></p>`;goTo('trust')}
+function attachPhoto(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();
+r.onload=()=>{$('chatBox').innerHTML+=`<div class="bubble mine"><img src="${r.result}" style="max-width:220px;border-radius:12px"></div>`;window.scrollTo(0,document.body.scrollHeight)};r.readAsDataURL(f)}
+function setAvatar(inp){let f=inp.files[0];if(!f)return;let img=new Image();
+img.onload=()=>{let c=document.createElement('canvas');let k=Math.min(1,200/img.width);
+c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+let url=c.toDataURL('image/jpeg',.75);localStorage.setItem('ohAvatar',url);showAvatar();initSettings();render();toast('تمت إضافة صورتك ✅ اضغط حفظ')};
+img.src=URL.createObjectURL(f)}
+function showAvatar(){let u=localStorage.getItem('ohAvatar');if(!u)return;let h=`<img src="${u}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+if($('profileAvatar'))$('profileAvatar').innerHTML=h;if($('epAvatar'))$('epAvatar').innerHTML=h}
+function photoMenu(){$('photoMenu').style.display='flex'}
+function removeAvatar(){localStorage.removeItem('ohAvatar');$('photoMenu').style.display='none';
+$('profileAvatar').innerHTML='👤';if($('epAvatar'))$('epAvatar').innerHTML='👤';render();
+if(window.saveProfileCloud)saveProfileCloud();toast('تم حذف الصورة')}
+function toggleNotif(btn){let on=localStorage.getItem('ohNotif')!=='off';
+on=!on;localStorage.setItem('ohNotif',on?'on':'off');
+$('notifSwitch').classList.toggle('off',!on);
+if(on&&window.Notification&&Notification.permission==='default')Notification.requestPermission();
+toast(on?'الإشعارات مفعّلة 🔔':'الإشعارات موقوفة 🔕')}
+function togglePrivacy(key,btn){let on=localStorage.getItem(key)!=='off';on=!on;
+localStorage.setItem(key,on?'on':'off');btn.querySelector('.switch').classList.toggle('off',!on);
+render();toast(on?'أصبح ظاهراً ✅':'أصبح مخفياً 🙈')}
+function setTheme(t){localStorage.setItem('ohTheme',t);applyTheme();toast(t==='dark'?'تم تفعيل الوضع الليلي 🌙':t==='auto'?'المظهر حسب مظهر الهاتف 📱':'تم تفعيل الوضع النهاري ☀️')}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>applyTheme());
+function applyTheme(){let t=localStorage.getItem('ohTheme')||'light';
+let d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.body.classList.toggle('dark',d);
+if($('thDark'))$('thDark').textContent=t==='dark'?'✓':'';if($('thLight'))$('thLight').textContent=t==='light'?'✓':'';if($('thAuto'))$('thAuto').textContent=t==='auto'?'✓':''}
+function setLang(l){localStorage.setItem('ohLang',l);applyLang();
+toast(l==='en'?'Language: English':'اللغة: العربية')}
+function applyLang(){let en=localStorage.getItem('ohLang')==='en';
+document.documentElement.dir=en?'ltr':'rtl';
+let nav=en?['Home','Posts','Post','Messages','Profile']:['الرئيسية','المنشورات','انشر','الرسائل','ملفي'];
+document.querySelectorAll('#nav button').forEach((b,i)=>{b.childNodes[b.childNodes.length-1].textContent=nav[i]});
+if($('langEn'))$('langEn').textContent=en?'✓':'';if($('langAr'))$('langAr').textContent=en?'':'✓';translateAll()}
+function initSettings(){applyTheme();applyLang();
+if($('notifSwitch'))$('notifSwitch').classList.toggle('off',localStorage.getItem('ohNotif')==='off');
+if($('swPhoto'))$('swPhoto').classList.toggle('off',localStorage.getItem('ohShowPhoto')==='off');
+if($('swName'))$('swName').classList.toggle('off',localStorage.getItem('ohShowName')==='off');
+[['swNotifMsg','ohNotifMsg'],['swNotifComment','ohNotifComment'],['swNotifLike','ohNotifLike'],['swNotifPost','ohNotifPost']]
+.forEach(([id,k])=>{if($(id))$(id).classList.toggle('off',localStorage.getItem(k)==='off')});
+if($('msgWho'))$('msgWho').textContent=localStorage.getItem('ohMsgWho')==='commenters'?'من علّقوا على منشوراتي':'الكل'}
+function toggleNotifKind(key,btn){let on=localStorage.getItem(key)!=='off';on=!on;
+localStorage.setItem(key,on?'on':'off');btn.querySelector('.switch').classList.toggle('off',!on);
+if(on&&window.Notification&&Notification.permission==='default')Notification.requestPermission();
+toast(on?'الإشعار مفعّل 🔔':'الإشعار موقوف 🔕')}
+function toggleMsgWho(){let v=localStorage.getItem('ohMsgWho')==='commenters'?'all':'commenters';
+localStorage.setItem('ohMsgWho',v);$('msgWho').textContent=v==='all'?'الكل':'من علّقوا على منشوراتي';
+toast(v==='all'?'يستطيع أي مستخدم مراسلتك':'فقط من علّقوا على منشوراتك يستطيعون مراسلتك')}
+const I18N={"الرئيسية": "Home", "المنشورات": "Posts", "انشر": "Post", "الرسائل": "Messages", "ملفي": "Profile", "أستطيع المساعدة": "I can help", "أحتاج إلى المساعدة": "I need help", "ابحث عن مساعدة أو منشور...": "Search for help or a post...", "بحث": "Search", "التصنيفات": "Categories", "أحدث المنشورات": "Latest posts", "اختر الدولة": "Choose country", "كل الدول": "All countries", "السودان": "Sudan", "مصر": "Egypt", "السعودية": "Saudi Arabia", "جنوب السودان": "South Sudan", "تشاد": "Chad", "تونس": "Tunisia", "ليبيا": "Libya", "أهرامات مروي": "Pyramids of Meroe", "سكن": "Housing", "غذاء": "Food", "صحة": "Health", "تعليم": "Education", "عمل": "Work", "نقل": "Transport", "ملابس": "Clothes", "أخرى": "Other", "الكل": "All", "أحتاج": "I need", "أستطيع": "I can", "كل التصنيفات": "All categories", "بحث...": "Search...", "عرض التفاصيل": "View details", "لا توجد منشورات بعد": "No posts yet", "جارٍ التحميل...": "Loading...", "منشور جديد": "New post", "العنوان": "Title", "اكتب التفاصيل": "Write the details", "المكان": "Location", "الدولة": "Country", "نشر المنشور": "Publish post", "رجوع": "Back", "تفاصيل المنشور": "Post details", "مراسلة": "Message", "إبلاغ": "Report", "مشاركة": "Share", "المفضلة": "Favorites", "في المفضلة": "In favorites", "حذف منشوري": "Delete my post", "تقييم الثقة": "Trust rating", "التعليقات": "Comments", "النقاش العام هنا، وإذا احتجت إلى حديث خاص فاضغط مراسلة خاصة": "Public discussion here. For private talk, tap Private message", "لا توجد تعليقات بعد، كن أول من يعلّق": "No comments yet, be the first", "اكتب تعليقك...": "Write your comment...", "إرسال": "Send", "مراسلة خاصة": "Private message", "ابحث في الرسائل...": "Search messages...", "لا توجد محادثات بعد. افتح أي منشور واضغط مراسلة.": "No chats yet. Open a post and tap Message.", "المحادثة": "Chat", "اكتب رسالة...": "Write a message...", "الإعدادات": "Settings", "لغة التطبيق": "App language", "الإشعارات": "Notifications", "الخصوصية والأمان": "Privacy & safety", "مظهر التطبيق": "App appearance", "مساعدة ودعم": "Help & support", "سياسة الخصوصية": "Privacy policy", "شروط الاستخدام": "Terms of use", "حول التطبيق": "About the app", "تسجيل الخروج": "Log out", "العربية": "Arabic", "تُحفظ اللغة وتُطبق على أزرار التطبيق وعناوينه.": "The language is saved and applied across the app.", "رسالة خاصة جديدة": "New private message", "تعليق على منشوري": "Comment on my post", "إعجاب بمنشوري": "Like on my post", "منشور جديد في دولتي": "New post in my country", "يمكنك تشغيل كل نوع أو إيقافه على حدة، وسيُحفظ اختيارك.": "Turn each type on or off separately. Your choice is saved.", "إظهار صورتي في منشوراتي": "Show my photo in my posts", "إظهار اسمي في منشوراتي": "Show my name in my posts", "من يستطيع مراسلتي على الخاص": "Who can message me privately", "من علّقوا على منشوراتي": "People who commented", "تغيير كلمة المرور": "Change password", "الأجهزة المسجلة": "Logged-in devices", "هذا الجهاز": "This device", "لا يظهر بريدك الإلكتروني للناس في المنشورات.": "Your email is not shown to people in posts.", "كلمة المرور محفوظة لدى Firebase ولا نطلع عليها.": "Your password is stored by Firebase and we cannot see it.", "إذا رأيت منشوراً مسيئاً فاضغط 🚩 إبلاغ في تفاصيله.": "If you see an abusive post, tap Report in its details.", "الوضع النهاري": "Light mode", "الوضع الليلي": "Dark mode", "حسب مظهر الهاتف": "Follow phone appearance", "كيف أنشر طلب مساعدة؟": "How do I post a help request?", "كيف أعرض خدمتي؟": "How do I offer my service?", "كيف أتواصل خاص؟": "How do I chat privately?", "كيف أغيّر صورتي واسمي؟": "How do I change my photo and name?", "كيف أحذف منشوري أو حسابي؟": "How do I delete my post or account?", "ماذا أفعل إذا أساء إليّ شخص أو احتال عليّ؟": "Someone abused or scammed me, what do I do?", "مراسلة الدعم": "Message support", "ما الذي نجمعه؟": "What do we collect?", "لماذا نجمعه؟": "Why do we collect it?", "ما الذي يظهر للناس؟": "What is shown to people?", "الرسائل الخاصة": "Private messages", "بياناتك ليست للبيع": "Your data is not for sale", "حقك": "Your rights", "أولاً: ما الغرض من هذا التطبيق": "1. What this app is for", "ثانياً: كيفية استخدامه": "2. How to use it", "ثالثاً: الحدود والممنوعات": "3. Limits and prohibited acts", "رابعاً: المال والخدمات": "4. Money and services", "خامساً: المقابلة والأمان": "5. Meeting and safety", "سادساً: البلاغ والعقوبة": "6. Reports and penalties", "سابعاً: حذف الحساب": "7. Deleting your account", "ملفي الشخصي": "My profile", "منشوراتي": "My posts", "طلباتي": "My requests", "مساعداتي": "My help offers", "تعديل الملف الشخصي": "Edit profile", "طلباتي ومساعداتي": "My requests & help", "رسائلي": "My messages", "حذف الحساب": "Delete account", "تغيير الصورة": "Change photo", "الاسم": "Name", "اسمك": "Your name", "حفظ": "Save", "إلغاء": "Cancel", "حذف الصورة": "Delete photo", "مرحباً بك في ONE HUMAN": "Welcome to ONE HUMAN", "معاً نبني عالماً أفضل": "Together we build a better world", "البريد الإلكتروني": "Email", "كلمة المرور": "Password", "تسجيل الدخول": "Log in", "إنشاء حساب جديد": "Create new account", "نسيت كلمة المرور؟": "Forgot password?", "إنشاء حساب": "Create account", "كلمة مرور جديدة": "New password", "استعادة كلمة المرور": "Reset password", "اكتب بريدك وسنرسل لك رابط الاستعادة": "Enter your email and we will send a reset link", "إرسال رابط الاستعادة": "Send reset link", "إنسان يساعد إنساناً": "One human helps another", "منصة مساعدة وخدمات بين الناس.": "A platform for help and services between people.", "تبدأ من السودان وتكبر للعالم، مساعدة بلا حدود.": "Starting from Sudan and growing to the world, help without borders.", "الإصدار 1.0.0": "Version 1.0.0", "اتصل بنا": "Contact us", "رجوع للإعدادات": "Back to settings", "ليست لديك عناصر مفضلة بعد. افتح أي منشور واضغط 💚": "No favorites yet. Open a post and tap 💚", "لم يظهر تقييمك بعد": "Your rating is not shown yet", "ليست لديك منشورات بعد": "You have no posts yet", "تعذر قراءة المنشورات": "Could not load posts", "منشورات كل الدول": "Posts from all countries", "فقط": "only"};
+function translateAll(){let en=localStorage.getItem('ohLang')==='en';
+let pairs=Object.entries(I18N).sort((a,b)=>b[0].length-a[0].length);
+let map=en?pairs:pairs.map(([a,b])=>[b,a]).sort((x,y)=>y[0].length-x[0].length);
+let walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let nodes=[];while(walk.nextNode()){let n=walk.currentNode;
+if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName))nodes.push(n)}
+nodes.forEach(n=>{let t=n.nodeValue;map.forEach(([a,b])=>{if(t.includes(a))t=t.split(a).join(b)});n.nodeValue=t});
+document.querySelectorAll('[placeholder]').forEach(el=>{let t=el.placeholder;
+map.forEach(([a,b])=>{if(t.includes(a))t=t.split(a).join(b)});el.placeholder=t})}
+let i18nTimer;new MutationObserver(()=>{clearTimeout(i18nTimer);
+i18nTimer=setTimeout(()=>{if(localStorage.getItem('ohLang')==='en')translateAll()},300)})
+.observe(document.body,{childList:true,subtree:true});
+function sharePost(){let t=currentPost?currentPost.title+'\n'+currentPost.description:document.title;
+if(navigator.share)navigator.share({title:'ONE HUMAN',text:t,url:location.href}).catch(()=>{});
+else if(navigator.clipboard){navigator.clipboard.writeText(t);toast('تم نسخ المنشور، الصقه أينما تريد ✅')}}
+function openPost(id){currentPost=posts.find(p=>p.id===id);let p=currentPost;if(!p)return;let need=isNeed(p);let mine=currentUser&&p.ownerUid===currentUser.uid;
+$('detailBox').innerHTML=`<div class="detailCard"><div class="detailThumb">${CATICON[p.category]||'🤝'}</div><div class="detailBody">
+<span class="badge ${need?'need':'offer'}">${need?'أحتاج':'أستطيع'}</span> <span class="badge">${esc(p.category||'')}</span>
+<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+<p>📍 ${esc(p.location||'')}${p.location&&p.country?' - ':''}${esc(normCountry(p.country))}</p>
+<div class="ownerRow"><div class="avatar" style="overflow:hidden">${ownerOf(p).photo?`<img src="${ownerOf(p).photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:'👤'}</div><div><b>${esc(ownerOf(p).name)}${mine?' (انت)':''}</b><div style="color:#b8860b">⭐ تقييم الثقة</div></div></div>
+<div class="detailBtns"><button style="background:#1565c0" onclick="reportPost()">🚩 إبلاغ</button>
+<button style="background:#0d9a44" onclick="startChat()">💬 مراسلة</button></div>
+<div class="detailBtns" style="margin-top:12px"><button style="background:#fff;color:#111;border:2px solid #0d9a44" onclick="sharePost()">🔗 مشاركة</button>
+<button style="background:#fff;color:#111;border:2px solid #0d9a44" onclick="toggleFav('${p.id}')">${isFav(p.id)?'💚 في المفضلة':'🤍 المفضلة'}</button></div>
+${mine?`<button class="btn" style="background:#c62828;margin-top:12px" onclick="deletePost('${p.id}')">حذف منشوري</button>`:''}
+<button class="btn" style="margin-top:12px" onclick="openComments('${p.id}')">💬 التعليقات (${commentCount(p.id)})</button>
+</div></div>`;goTo('details')}
+function myPosts(){$('search').value='';filter='all';cat='';goTo('posts');let mine=posts.filter(p=>currentUser&&p.ownerUid===currentUser.uid);$('countryInfo').textContent=countrySel?('منشورات '+countrySel+' فقط: '+list.length):('منشورات كل الدول: '+list.length);
+$('postsList').innerHTML=mine.length?mine.map(card).join(''):'<div class="card">ليست لديك منشورات بعد</div>'}
+let chats=JSON.parse(localStorage.getItem('ohChats')||'[]');
+function saveChats(){localStorage.setItem('ohChats',JSON.stringify(chats))}
+function renderChats(){let q=($('chatSearch')?.value||'').trim();let list=chats.filter(c=>!q||(c.name+c.last).includes(q));
+$('chatList').innerHTML=list.length?list.map((c,i)=>`<div class="chatRow" onclick="openChat(${chats.indexOf(c)})"><div class="avatar" style="overflow:hidden">${c.photo?`<img src="${c.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:'👤'}</div><div><b>${esc(c.name)}</b><p>${esc(c.last)}</p></div><time>${esc(c.time||'')}</time></div>`).join(''):'<div class="card" style="background:#fff;color:#555">لا توجد محادثات بعد. افتح أي منشور واضغط مراسلة.</div>'}
+let curChat=null;
+function openChat(i){curChat=chats[i];$('chatTitle').textContent=curChat.name;
+$('chatBox').innerHTML=curChat.msgs.map(m=>`<div class="bubble ${m.me?'mine':'theirs'}">${esc(m.text)}</div>`).join('');goTo('chat')}
+function openComments(id){currentPost=posts.find(p=>p.id===id)||currentPost;
+$('commentsBox').innerHTML=commentsHtml(id);goTo('commentsPage')}
+function startPrivateChat(commentId){let c=allComments().find(x=>x.id===commentId);if(!c)return;
+if(currentUser&&c.uid===currentUser.uid)return toast('هذا تعليقك أنت');
+let chat=chats.find(x=>x.uid===c.uid);
+if(!chat){chat={uid:c.uid,name:c.name||'مستخدم',photo:c.photo||'',last:'السلام عليكم',time:'الآن',
+msgs:[{me:true,text:'السلام عليكم، رأيت تعليقك على منشور: '+(currentPost?.title||'')}]};chats.unshift(chat);saveChats()}
+renderChats();openChat(chats.indexOf(chat))}
+function startChat(){if(currentPost&&currentUser&&currentPost.ownerUid===currentUser.uid)return toast('هذا منشورك أنت');
+let name='صاحب المنشور: '+(currentPost?.title||'');
+let c=chats.find(x=>x.name===name);
+if(!c){c={name,last:'السلام عليكم، بخصوص منشورك',time:'الآن',msgs:[{me:true,text:'السلام عليكم، بخصوص منشورك: '+(currentPost?.title||'')}]};chats.unshift(c);saveChats()}
+renderChats();$('profileName').textContent=localStorage.getItem('ohName')||'';showAvatar();openChat(chats.indexOf(c))}
+function sendChat(){let t=$('chatText').value.trim();if(!t||!curChat)return;
+curChat.msgs.push({me:true,text:t});curChat.last=t;curChat.time='الآن';saveChats();$('chatText').value='';
+$('chatBox').innerHTML+=`<div class="bubble mine">${esc(t)}</div>`;renderChats();window.scrollTo(0,document.body.scrollHeight)}
+renderChats();
+</script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- sendPasswordResetEmail,
- signOut,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
- getFirestore,
- collection,
- addDoc,
- onSnapshot,
- query,
- orderBy,
- deleteDoc,
- doc,
- serverTimestamp,updateDoc,getDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-const firebaseConfig = {
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged,EmailAuthProvider,reauthenticateWithCredential,deleteUser,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,deleteDoc,doc,setDoc,getDoc,getDocs,updateDoc,where,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={
  apiKey: "AIzaSyBLgEj4f7AAaoSzs-ZIUe0XJ-mWHNqYQbE",
  authDomain: "one-human-9538d.firebaseapp.com",
  projectId: "one-human-9538d",
@@ -584,699 +490,109 @@ const firebaseConfig = {
  appId: "1:906900511127:web:c8099a89faa451d0220cd2",
  measurementId: "G-6KEH5M8Q9F"
 };
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let language = "ar";
-let formType = "need";
-let currentUser = null;
-let posts = [];
-let stopListening = null;
-
-const $ = id => document.getElementById(id);
-
-const words = {
-ar:{
-lang:"English",headline:"إنسان يساعد إنساناً",
-intro:"كل إنسان لديه شيء يقدمه، وكل إنسان قد يحتاج إلى مساعدة. هنا نلتقي لنبني مجتمعاً أكثر تعاوناً.",
-account:"حسابك",email:"البريد الإلكتروني",password:"كلمة المرور",
-forgotPassword:"نسيت كلمة المرور؟",resetSent:"تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.",resetEmailFirst:"أدخل بريدك الإلكتروني أولاً.",resetError:"تعذر إرسال رابط الاستعادة. تحقق من البريد وحاول مرة أخرى.",
-signup:"إنشاء حساب",login:"تسجيل الدخول",logout:"تسجيل الخروج",
-signedOut:"سجّل الدخول أو أنشئ حساباً للمشاركة.",
-signedIn:"تم تسجيل الدخول: ",need:"🤝 أحتاج إلى مساعدة",
-offer:"💚 أستطيع المساعدة",formNeed:"انشر طلب مساعدة",
-formOffer:"اعرض ما تستطيع تقديمه",title:"عنوان المنشور",
-category:"التصنيف",description:"التفاصيل",postLanguage:"لغة المنشور",location:"المدينة أو المنطقة (اختياري)",
-submit:"نشر",titlePlaceholder:"مثلاً: أحتاج إلى تعلم الإنجليزية",
-descriptionPlaceholder:"اكتب تفاصيل ما تحتاجه أو ما تستطيع تقديمه...",
-locationPlaceholder:"مثلاً: الخرطوم",
-privacy:"لا تكتب رقم هاتفك أو عنوان منزلك أو معلوماتك الشخصية الحساسة في المنشور العام.",
-feed:"🌍 مجتمعنا",search:"ابحث في الطلبات والمساعدات...",
-all:"جميع المنشورات",allCategories:"كل المجالات",needFilter:"طلبات المساعدة",
-offerFilter:"عروض المساعدة",education:"التعليم",work:"العمل والفرص",
-health:"الصحة",skills:"المهارات والخدمات",community:"مساعدة مجتمعية أخرى",food:"الطعام والاحتياجات الأساسية",housing:"السكن والمأوى",transport:"النقل والمواصلات",
-needTag:"طلب مساعدة",offerTag:"عرض مساعدة",
-empty:"لا توجد منشورات بعد. كن أول من يشارك!",
-delete:"حذف منشوري",locationWord:"الموقع",
-footer:"ONE HUMAN — عالم أفضل يبدأ بإنسان واحد.",
-loginFirst:"يجب تسجيل الدخول أولاً.",
-loading:"جاري الاتصال بقاعدة البيانات...",
-readError:"تعذر تحميل المنشورات. قد تحتاج قواعد Firestore إلى النشر.",
-authError:"حدث خطأ. تحقق من البريد الإلكتروني وكلمة المرور.",
-passwordError:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
-emailError:"أدخل بريداً إلكترونياً صحيحاً.",
-publishSuccess:"تم النشر بنجاح ✅",publishError:"تعذر نشر المنشور. تحقق من قواعد Firestore.",
-deleteSuccess:"تم حذف المنشور ✅",deleteError:"تعذر حذف المنشور.",
-confirm:"هل تريد حذف هذا المنشور؟",
-accountExists:"هذا البريد مسجل بالفعل. حاول تسجيل الدخول.",
-wrongPassword:"البريد أو كلمة المرور غير صحيحة.",
-weakPassword:"كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.",
-invalidEmail:"صيغة البريد الإلكتروني غير صحيحة."
-},
-en:{
-lang:"العربية",headline:"One Human Helping Another",
-intro:"Everyone has something to offer, and everyone may need help. Here we come together to build a more supportive community.",
-account:"Your account",email:"Email address",password:"Password",
-forgotPassword:"Forgot password?",resetSent:"A password reset link has been sent to your email.",resetEmailFirst:"Enter your email address first.",resetError:"Could not send the reset link. Check your email and try again.",
-signup:"Create account",login:"Log in",logout:"Log out",
-signedOut:"Log in or create an account to participate.",
-signedIn:"Signed in: ",need:"🤝 I Need Help",
-offer:"💚 I Can Help",formNeed:"Post a Request for Help",
-formOffer:"Offer Your Help",title:"Post title",
-category:"Category",description:"Details",postLanguage:"Post language",location:"City or area (optional)",
-submit:"Publish",titlePlaceholder:"Example: I need help learning English",
-descriptionPlaceholder:"Describe what you need or what you can offer...",
-locationPlaceholder:"Example: Khartoum",
-privacy:"Do not include your phone number, home address, or sensitive personal information in public posts.",
-feed:"🌍 Our Community",search:"Search requests and offers...",
-all:"All posts",allCategories:"All categories",needFilter:"Help requests",offerFilter:"Help offers",
-education:"Education",work:"Work and opportunities",
-health:"Health",skills:"Skills and services",community:"Other community help",food:"Food & Essentials",housing:"Housing & Shelter",transport:"Transport",
-needTag:"Help request",offerTag:"Help offer",
-empty:"No posts yet. Be the first to share!",
-delete:"Delete my post",locationWord:"Location",
-footer:"ONE HUMAN — A better world starts with one human.",
-loginFirst:"Please log in first.",
-loading:"Connecting to database...",
-readError:"Could not load posts. Firestore rules may need to be published.",
-authError:"An error occurred. Check your email and password.",
-passwordError:"Password must be at least 6 characters.",
-emailError:"Enter a valid email address.",
-publishSuccess:"Published successfully ✅",publishError:"Could not publish. Check Firestore rules.",
-deleteSuccess:"Post deleted ✅",deleteError:"Could not delete the post.",
-confirm:"Delete this post?",
-accountExists:"This email is already registered. Try logging in.",
-wrongPassword:"Email or password is incorrect.",
-weakPassword:"Password is too weak. Use at least 6 characters.",
-invalidEmail:"Email address is invalid."
-}
-};
-
-function t(){return words[language];}
-
-function showStatus(message){
- $("authStatus").textContent = message;
-}
-
-function toggleLanguage(){
- language = language === "ar" ? "en" : "ar";
- document.documentElement.lang = language;
- document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
- const x=t();
-
- $("langBtn").textContent=x.lang;
- $("headline").textContent=x.headline;
- $("intro").textContent=x.intro;
- $("accountTitle").textContent=x.account;
- $("emailLabel").textContent=x.email;
- $("passwordLabel").textContent=x.password;
- $("forgotBtn").textContent=x.forgotPassword;
- $("signupBtn").textContent=x.signup;
- $("loginBtn").textContent=x.login;
- $("logoutBtn").textContent=x.logout;
- $("needBtn").textContent=x.need;
- $("offerBtn").textContent=x.offer;
- $("titleLabel").textContent=x.title;
- $("categoryLabel").textContent=x.category;
- $("descriptionLabel").textContent=x.description;
- $("postLanguageLabel").textContent=x.postLanguage;
- $("locationLabel").textContent=x.location;
- $("submitBtn").textContent=x.submit;
- $("postTitle").placeholder=x.titlePlaceholder;
- $("description").placeholder=x.descriptionPlaceholder;
- $("location").placeholder=x.locationPlaceholder;
- $("privacyNote").textContent=x.privacy;
- $("feedTitle").textContent=x.feed;
- $("searchInput").placeholder=x.search;
- $("filter").options[0].text=x.all;
- $("filter").options[1].text=x.needFilter;
- $("filter").options[2].text=x.offerFilter;
-
- const cats=$("category").options;
- cats[0].text=x.education;
- cats[1].text=x.work;
- cats[2].text=x.health;
- cats[3].text=x.skills;
- cats[4].text=x.community;
-  cats[5].text=x.food;
-  cats[6].text=x.housing;
-  cats[7].text=x.transport;
-
-  const categoryFilter=$("categoryFilter");
-  const selectedCategory=categoryFilter.value;
-  categoryFilter.innerHTML="";
-  const allOption=document.createElement("option");
-  allOption.value="all";
-  allOption.textContent=x.allCategories;
-  categoryFilter.appendChild(allOption);
-  for(const option of cats){
-    const item=document.createElement("option");
-    item.value=option.value;
-    item.textContent=option.text;
-    categoryFilter.appendChild(item);
-  }
-  categoryFilter.value=selectedCategory;
-
- $("footer").textContent=x.footer;
-
- if(currentUser){
- showStatus(x.signedIn+currentUser.email);
- }else{
- showStatus(x.signedOut);
- }
-
- if(!$("formPanel").hidden) updateFormTitle();
- renderPosts();
-}
-
-function updateFormTitle(){
- $("formTitle").textContent=formType==="need"?t().formNeed:t().formOffer;
-}
-
-function openForm(type){
- if(!currentUser){
- showStatus(t().loginFirst);
- $("accountTitle").scrollIntoView({behavior:"smooth"});
- return;
- }
- formType=type;
- $("postLanguage").value=language;
- $("formPanel").hidden=false;
- updateFormTitle();
- $("formPanel").scrollIntoView({behavior:"smooth"});
-}
-
-$("langBtn").addEventListener("click",toggleLanguage);
-$("needBtn").addEventListener("click",()=>openForm("need"));
-$("offerBtn").addEventListener("click",()=>openForm("offer"));
-
-function friendlyError(error){
- const code=error.code||"";
- if(code.includes("email-already-in-use"))return t().accountExists;
- if(code.includes("wrong-password")||code.includes("invalid-credential"))return t().wrongPassword;
- if(code.includes("weak-password"))return t().weakPassword;
- if(code.includes("invalid-email"))return t().invalidEmail;
- if(code.includes("network-request-failed"))return "Network error. Check your internet connection.";
- return error.message||t().authError;
-}
-
-$("signupBtn").addEventListener("click",async()=>{
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email){showStatus(t().emailError);return;}
- if(password.length<6){showStatus(t().passwordError);return;}
-
- try{
- showStatus("...");
- await createUserWithEmailAndPassword(auth,email,password);
- }catch(error){
- showStatus(friendlyError(error),0);
- }
-});
-
-$("loginBtn").addEventListener("click",async()=>{
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email){showStatus(t().emailError);return;}
- if(!password){showStatus(t().passwordError);return;}
-
- try{
- showStatus("...");
- await signInWithEmailAndPassword(auth,email,password);
- }catch(error){
- showStatus(friendlyError(error));
- }
-});
-
-$("forgotBtn").addEventListener("click",async()=>{
- const email=$("email").value.trim();
- if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-   showStatus(t().resetEmailFirst);
-   return;
- }
- try{
-   showStatus("...");
-   await sendPasswordResetEmail(auth,email);
-   showStatus(t().resetSent);
- }catch(error){
-   showStatus(t().resetError);
- }
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
- try{
- await signOut(auth);
- }catch(error){
- showStatus(friendlyError(error));
- }
-});
-
-
-const ohWelcome=document.createElement("section");
-ohWelcome.id="ohWelcome";
-ohWelcome.innerHTML="";
-const ohAnchor=document.getElementById("accountTitle")?.closest(".panel")||document.getElementById("accountTitle")||document.querySelector("main");
-if(ohAnchor) ohAnchor.parentNode.insertBefore(ohWelcome,ohAnchor);
-
-const ohSplash=document.createElement("div");
-ohSplash.id="ohSplash";
-ohSplash.innerHTML=`
- <img class="ohLogo" src="onehuman-logo.png" alt="ONE HUMAN">
- <div class="ohWelcomeCard">
-  <div class="ohMessage">إنسان يساعد إنساناً<br>عالم واحد، وإنسانية واحدة</div>
-  <div class="ohEnglish">One World. One Humanity.</div>
- </div>
- <div class="ohFooter">TOGETHER WE CAN MAKE A DIFFERENCE</div>
-`;
-document.body.appendChild(ohSplash);
-
-
-if(ohAnchor && ohWelcome){
- const ohLogoutArea=document.createElement("div");
- ohLogoutArea.id="ohLogoutArea";
- const ohLogout=document.getElementById("logoutBtn");
- const ohStatus=document.getElementById("authStatus");
- if(ohLogout) ohLogoutArea.appendChild(ohLogout);
- if(ohStatus) ohLogoutArea.appendChild(ohStatus);
- ohWelcome.appendChild(ohAnchor);
- ohWelcome.parentNode.insertBefore(ohLogoutArea,ohWelcome.nextSibling);
-}
-
-
-onAuthStateChanged(auth,user=>{
- currentUser=user;
-
-document.body.classList.toggle("oh-signed-in",!!user);
-const ohOpening=document.getElementById("ohSplash");
-if(user){
- if(ohOpening) ohOpening.remove();
-}else if(ohOpening && !ohOpening.dataset.timerStarted){
- ohOpening.dataset.timerStarted="yes";
- setTimeout(()=>{
-  ohOpening.classList.add("ohSplashHide");
-  setTimeout(()=>ohOpening.remove(),750);
- },10000);
-}
-
-document.body.classList.toggle("oh-signed-in",!!user);
- $("logoutBtn").hidden=!user;
- $("signupBtn").hidden=!!user;
- $("loginBtn").hidden=!!user;
-
- if(user){
- showStatus(t().signedIn+user.email);
- }else{
- showStatus(t().signedOut);
- $("formPanel").hidden=true;
- }
-
- renderPosts();
-});
-
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-function postDate(post){
- if(post.createdAt && post.createdAt.toDate){
- return post.createdAt.toDate().toLocaleDateString(language==="ar"?"ar":"en");
- }
- return "";
-}
-
-async function translatePostText(title,description,target){
- const translate=async(text)=>{
-  const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+(target==="en"?"ar|en":"en|ar");
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Translation service unavailable");
-  const data=await response.json();
-  if(data.responseStatus!==200||!data.responseData?.translatedText)throw new Error("Translation failed");
-  return data.responseData.translatedText;
- };
- const translatedTitle=await translate(title);
- const translatedDescription=await translate(description);
- return {title:translatedTitle,description:translatedDescription};
-}
-
-let reportPostId=null;
-
-function openReport(postId){
- if(!currentUser){
-  showToast("يرجى تسجيل الدخول أولاً",0);
-  return;
- }
- reportPostId=postId;
- $("reportReason").value="scam";
- $("reportDetails").value="";
- $("reportModal").hidden=false;
- $("reportModal").style.display="flex";
-}
-
-function closeReport(){
- $("reportModal").hidden=true;
- $("reportModal").style.display="none";
- reportPostId=null;
-}
-
-$("cancelReportBtn").addEventListener("click",closeReport);
-
-$("sendReportBtn").addEventListener("click",async()=>{
- if(!currentUser||!reportPostId)return;
- const btn=$("sendReportBtn");
- btn.disabled=true;
- try{
-  await addDoc(collection(db,"reports"),{
-   reporterUid:currentUser.uid,
-   postId:reportPostId,
-   reason:$("reportReason").value,
-   details:$("reportDetails").value.trim(),
-   createdAt:serverTimestamp()
-  });
-  closeReport();
-  showToast("تم إرسال البلاغ بنجاح / Report submitted",1);
- }catch(error){
-  console.error("Report error:",error);
-  showToast("تعذر إرسال البلاغ. حاول مرة أخرى.",0);
- }finally{
-  btn.disabled=false;
- }
-});
-
-function renderPosts(){
- const list=$("postsList");
- const search=$("searchInput").value.toLowerCase().trim();
- const filter=$("filter").value;
- const categoryFilter=$("categoryFilter").value;
- const countryFilter=$("countryFilter").value;
-
- const visible=posts.filter(p=>{
- const matchesType=filter==="all"||p.type===filter;
-  const matchesCategory=categoryFilter==="all"||p.category===categoryFilter;
-  const matchesCountry=countryFilter==="all"||(p.country||"")===countryFilter;
- const text=[p.title,p.description,p.location,p.country,p.category].join(" ").toLowerCase();
-  return matchesType&&matchesCategory&&matchesCountry&&text.includes(search);
- });
-
- list.innerHTML="";
-
- if(visible.length===0){
- list.innerHTML='<div class="empty">'+t().empty+'</div>';
- return;
- }
-
- visible.forEach(p=>{
- const card=document.createElement("article");
- card.className="post";
-
- const tag=p.type==="need"?t().needTag:t().offerTag;
- const cat=t()[p.category]||p.category;
-
- card.innerHTML=
- '<span class="post-type">'+escapeHTML(tag)+'</span>'+
- '<h3>'+escapeHTML(p.title)+'</h3>'+
- '<p>'+escapeHTML(p.description)+'</p>'+
- '<div class="post-meta">'+escapeHTML(cat)+
- (p.country?' · 🌍 '+escapeHTML(p.country):''+
-p.location?' · '+escapeHTML(t().locationWord)+': '+escapeHTML(p.location):'')+
- ' · '+escapeHTML(postDate(p))+'</div>';
-
- if(p.sourceLanguage && p.sourceLanguage!==language){
- const translateBtn=document.createElement("button");
- translateBtn.className="delete";
- translateBtn.type="button";
- translateBtn.textContent=language==="ar"?"ترجمة إلى العربية":"Translate to English";
-
- const translationBox=document.createElement("div");
- translationBox.hidden=true;
- translationBox.className="post-translation";
- let translated=null;
-
- translateBtn.addEventListener("click",async()=>{
-  if(translated){
-   translationBox.hidden=!translationBox.hidden;
-   return;
-  }
-  translateBtn.disabled=true;
-  translateBtn.textContent=language==="ar"?"جارٍ الترجمة...":"Translating...";
-  try{
-   translated=await translatePostText(p.title,p.description,language);
-   translationBox.dir=language==="ar"?"rtl":"ltr";
-   const heading=document.createElement("h4");
-   heading.textContent=translated.title;
-   const paragraph=document.createElement("p");
-   paragraph.textContent=translated.description;
-   translationBox.append(heading,paragraph);
-   translationBox.hidden=false;
-   translateBtn.textContent=language==="ar"?"إخفاء الترجمة":"Hide translation";
-  }catch(error){
-   translateBtn.textContent=language==="ar"?"تعذرت الترجمة - حاول مجددًا":"Translation failed - try again";
-  }finally{
-   translateBtn.disabled=false;
-  }
- });
- card.appendChild(translateBtn);
- card.appendChild(translationBox);
- }
-
- const reportBtn=document.createElement("button");
- reportBtn.className="delete";
- reportBtn.type="button";
- reportBtn.textContent=language==="ar"?"🚩 إبلاغ":"🚩 Report";
- reportBtn.addEventListener("click",()=>openReport(p.id));
- card.appendChild(reportBtn);
-
- if(currentUser && p.ownerUid===currentUser.uid){
- const del=document.createElement("button");
- del.className="delete";
- del.type="button";
- del.textContent=t().delete;
- del.addEventListener("click",()=>deletePost(p.id));
- const ed=document.createElement("button");
-ed.className="delete";ed.type="button";
-ed.textContent="✏️ تعديل";
-ed.addEventListener("click",()=>editPost(p.id));
-card.appendChild(ed);
-card.appendChild(del);
- }
-
- list.appendChild(card);
- });
-}
-
-async function deletePost(id){
- if(!await showConfirm(t().confirm))return;
- try{
- await deleteDoc(doc(db,"posts",id));showToast(t().deleteSuccess,1);
- }catch(error){
- showToast(t().deleteError,0);
- }
-}
-
-let editingId=null;
-window.editPost=async function(id){
- const snap=await getDoc(doc(db,"posts",id));
- if(!snap.exists())return;
- const d=snap.data(); editingId=id;
- $("postTitle").value=d.title||"";
- $("description").value=d.description||"";
- if(d.category)$("category").value=d.category;
- $("location").value=d.location||"";
- $("postCountry").value=d.country||"";
- $("postLanguage").value=d.sourceLanguage||language;
- $("submitBtn").textContent="حفظ التعديل ✅";
- $("postForm").scrollIntoView({behavior:"smooth"});
-};
-$("postForm").addEventListener("submit",async function(e){
- e.preventDefault();
-
- if(!currentUser){
- showStatus(t().loginFirst);
- return;
- }
-
- const post={
- type:formType,
- title:$("postTitle").value.trim(),
- category:$("category").value,
- description:$("description").value.trim(),
- location:$("location").value.trim(),
- country:$("postCountry").value,
- sourceLanguage:$("postLanguage").value,
- ownerUid:currentUser.uid,
- createdAt:serverTimestamp()
- };
-
- if(!post.title||!post.description)return;
-
- const submit=$("submitBtn");
- submit.disabled=true;
-
- try{
- if(editingId){const{ownerUid,createdAt,...upd}=post;await updateDoc(doc(db,"posts",editingId),upd);editingId=null;showToast("تم حفظ التعديل ✅",1);}else{await addDoc(collection(db,"posts"),post);showToast(t().publishSuccess,1);}
- this.reset();
- $("formPanel").hidden=true;
- $("feedTitle").scrollIntoView({behavior:"smooth"});
- }catch(error){
- showToast(t().publishError+"\n"+friendlyError(error));
- }finally{
- submit.disabled=false;
- }
-});
-
-$("searchInput").addEventListener("input",renderPosts);
-$("filter").addEventListener("change",renderPosts);
-$("categoryFilter").addEventListener("change",renderPosts);
-$("countryFilter").addEventListener("change",renderPosts);
-
-function listenToPosts(){
- $("postsList").innerHTML='<div class="empty">'+t().loading+'</div>';
-
- const q=query(collection(db,"posts"),orderBy("createdAt","desc"));
-
- stopListening=onSnapshot(q,snapshot=>{
- posts=snapshot.docs.map(item=>({
- id:item.id,...item.data()
- }));
- renderPosts();
- },error=>{
- console.error(error);
- $("postsList").innerHTML='<div class="empty">'+t().readError+'</div>';
- });
-}
-
-listenToPosts();
-</script>
-<div id="reportModal" hidden style="position:fixed;inset:0;background:#0009;z-index:10001;align-items:center;justify-content:center;padding:20px">
- <div style="background:white;color:#173d29;border-radius:18px;padding:22px;width:100%;max-width:380px">
-  <h3 id="reportTitle">الإبلاغ عن منشور</h3>
-  <label for="reportReason" id="reportReasonLabel">سبب البلاغ</label>
-  <select id="reportReason" style="width:100%;padding:12px;margin:10px 0">
-   <option value="scam">احتيال أو طلب أموال مشبوه</option>
-   <option value="fake">معلومات كاذبة</option>
-   <option value="harassment">إساءة أو مضايقة</option>
-   <option value="privacy">انتهاك الخصوصية</option>
-   <option value="other">سبب آخر</option>
-  </select>
-  <textarea id="reportDetails" maxlength="1000" placeholder="تفاصيل إضافية (اختياري)" style="width:100%;padding:12px;box-sizing:border-box"></textarea>
-  <button id="sendReportBtn" type="button">إرسال البلاغ</button>
-  <button id="cancelReportBtn" type="button">إلغاء</button>
- </div>
-</div>
-<div id="toast"></div><style>#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#14532d;color:#fff;padding:14px 22px;border-radius:14px;font-size:17px;z-index:9999;opacity:0;pointer-events:none;transition:.3s;max-width:88%;text-align:center}#toast.show{opacity:1;transform:translateX(-50%)}</style><script>function showToast(m,ok){let e=document.getElementById("toast");e.textContent=m;e.style.background=ok?"#14532d":"#991b1b";e.classList.add("show");setTimeout(()=>e.classList.remove("show"),3500)}</script><div id="cbox"><div class="cinner"><p id="cmsg"></p><button id="cyes">نعم / Yes</button><button id="cno">إلغاء / Cancel</button></div></div><style>#cbox{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:10000}.cinner{background:#1f2937;color:#fff;padding:24px;border-radius:18px;width:85%;max-width:340px;text-align:center;font-size:18px}.cinner button{margin:8px;padding:12px 20px;border:0;border-radius:12px;font-size:16px}#cyes{background:#dc2626;color:#fff}#cno{background:#374151;color:#fff}</style><script>function showConfirm(m){return new Promise(r=>{let b=document.getElementById("cbox");document.getElementById("cmsg").textContent=m;b.style.display="flex";let ar=document.documentElement.lang!=="en";document.getElementById("cyes").textContent=ar?"نعم":"Yes";document.getElementById("cno").textContent=ar?"إلغاء":"Cancel";document.getElementById("cyes").onclick=()=>{b.style.display="none";r(true)};document.getElementById("cno").onclick=()=>{b.style.display="none";r(false)}})}</script><script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.error("Service Worker error:", error));
-  });
-}
-</script>
-
-
-<style>
-#installAppBtn{
- position:fixed;
- bottom:22px;
- left:50%;
- transform:translateX(-50%);
- z-index:9998;
- border:0;
- border-radius:30px;
- padding:13px 23px;
- background:#087f5b;
- color:white;
- font-weight:bold;
- font-size:15px;
- box-shadow:0 5px 20px #0003;
- white-space:nowrap;
-}
-#installAppBtn[hidden]{display:none!important}
-#installAppBtn:active{transform:translateX(-50%) scale(.96)}
-</style>
-
-<button id="installAppBtn" type="button">
- 📲 تنزيل تطبيق ONE HUMAN
-</button>
-
-<script>
-(function(){
- const btn=document.getElementById("installAppBtn");
- let installPrompt=null;
-
- function isInstalled(){
-  return window.matchMedia("(display-mode: standalone)").matches ||
-         window.navigator.standalone===true;
- }
-
- function updateButton(){
-  if(isInstalled()){
-   btn.hidden=true;
-   return;
-  }
-  btn.hidden=false;
-  btn.textContent=document.documentElement.lang==="en"
-   ? "📲 Install ONE HUMAN"
-   : "📲 تنزيل تطبيق ONE HUMAN";
- }
-
- updateButton();
-
- window.addEventListener("beforeinstallprompt",function(event){
-  event.preventDefault();
-  installPrompt=event;
-  updateButton();
- });
-
- btn.addEventListener("click",async function(){
-  if(isInstalled()){
-   btn.hidden=true;
-   return;
-  }
-
-  if(installPrompt){
-   const promptEvent=installPrompt;
-   installPrompt=null;
-   try{
-    await promptEvent.prompt();
-    const result=await promptEvent.userChoice;
-    if(result.outcome!=="accepted") updateButton();
-   }catch(error){
-    console.error("Install error:",error);
-    showInstructions();
-   }
-  }else{
-   showInstructions();
-  }
- });
-
- function showInstructions(){
-  const en=document.documentElement.lang==="en";
-  const message=en
-   ? "To install ONE HUMAN:\n\n1. Open your browser menu (⋮ or Share).\n2. Choose 'Add to Home screen', 'Install app' or similar.\n3. Follow the instructions.\n\nThe wording differs between browsers."
-   : "لتثبيت ONE HUMAN:\n\n1. افتح قائمة المتصفح (⋮ أو مشاركة).\n2. اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» أو خياراً مشابهاً.\n3. اتبع التعليمات.\n\nقد يختلف اسم الخيار من متصفح لآخر.";
-  alert(message);
- }
-
- window.addEventListener("appinstalled",function(){
-  installPrompt=null;
-  btn.hidden=true;
- });
-
- window.matchMedia("(display-mode: standalone)")
-  .addEventListener?.("change",function(){
-   updateButton();
-  });
-
- document.addEventListener("visibilitychange",function(){
-  if(!document.hidden) updateButton();
- });
-})();
-</script>
-
-
-</body>
-</html>
-
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const err=e=>toast('حدث خطأ: '+(e.code||e.message));
+$('loginBtn').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){err(e)}};
+$('signupBtn').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('suEmail').value.trim(),$('suPassword').value);toast('تم إنشاء الحساب ✅')}catch(e){err(e)}};
+$('forgotBtn').onclick=async()=>{try{await sendPasswordResetEmail(auth,$('fgEmail').value.trim());toast('تم إرسال رابط الاستعادة إلى بريدك ✅');goTo('login')}catch(e){err(e)}};
+$('logoutBtn').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{currentUser=u;$('nav').classList.toggle('show',!!u);if($('ownerBtn'))$('ownerBtn').style.display=(u&&u.uid===OWNER_UID)?'flex':'none';if(u){$('profileEmail').textContent=u.email;goTo('home');if(window.loadProfileCloud)loadProfileCloud();if(window.loadNotifications)setTimeout(()=>loadNotifications(false),800)}else goTo('login');render()});
+onSnapshot(query(collection(db,'posts'),orderBy('createdAt','desc')),s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));render();posts.forEach(async p=>{if(p.ownerUid&&!window.userCache[p.ownerUid]){window.userCache[p.ownerUid]={};try{let u=await getDoc(doc(db,'users',p.ownerUid));if(u.exists()){window.userCache[p.ownerUid]=u.data();render()}}catch(e){}}})},e=>{$('countryInfo').textContent=countrySel?('منشورات '+countrySel+' فقط: '+list.length):('منشورات كل الدول: '+list.length);
+$('postsList').innerHTML='<div class="card">تعذر قراءة المنشورات</div>'});
+$('postForm').onsubmit=async e=>{e.preventDefault();if(!currentUser)return toast('سجل الدخول أولاً');
+try{await addDoc(collection(db,'posts'),{type:formType,title:$('pTitle').value.trim(),category:$('pCategory').value,description:$('pDesc').value.trim(),location:$('pLocation').value.trim(),country:$('pCountry').value.trim(),sourceLanguage:'ar',ownerUid:currentUser.uid,ownerName:localStorage.getItem('ohName')||(currentUser.email||'').split('@')[0],ownerEmail:currentUser.email||'',ownerPhoto:localStorage.getItem('ohAvatar')||'',createdAt:serverTimestamp()});
+e.target.reset();toast('تم نشر المنشور ✅');goTo('posts')}catch(x){err(x)}};
+window.deletePost=async id=>{if(confirm('حذف المنشور؟')){try{await deleteDoc(doc(db,'posts',id));toast('تم الحذف');goTo('posts')}catch(e){err(e)}}};
+window.sendChat=async()=>{let t=$('chatText').value.trim();if(!t||!currentPost)return;$('chatText').value='';
+$('chatBox').innerHTML+=`<div class="msg me">${esc(t)}</div>`;
+try{await addDoc(collection(db,'chats'),{fromUid:currentUser.uid,fromName:localStorage.getItem('ohName')||'',toUid:(curChat&&curChat.uid)||currentPost.ownerUid,postId:currentPost.id,text:t,createdAt:serverTimestamp()})}catch(e){toast('ظهرت الرسالة عندك، لكن قواعد Firestore منعت حفظها.')}};
+
+
+window.userCache={};
+window.loadNotifications=async(show)=>{if(!currentUser)return[];
+if(localStorage.getItem('ohNotif')==='off')return[];
+let uid=currentUser.uid,items=[];
+let get=async(col,field)=>{try{let sn=await getDocs(query(collection(db,col),where(field,'==',uid)));
+return sn.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}};
+if(localStorage.getItem('ohNotifComment')!=='off')
+(await get('comments','postOwnerUid')).filter(c=>c.uid!==uid).forEach(c=>items.push({icon:'💬',text:(c.name||'مستخدم')+' علّق على منشورك: '+(c.text||''),ts:c.ts||0,postId:c.postId}));
+if(localStorage.getItem('ohNotifLike')!=='off')
+(await get('likes','postOwnerUid')).filter(l=>l.uid!==uid).forEach(l=>items.push({icon:'❤️',text:(l.name||'مستخدم')+' أعجب بمنشورك',ts:l.createdAt&&l.createdAt.toMillis?l.createdAt.toMillis():0,postId:l.postId}));
+if(localStorage.getItem('ohNotifMsg')!=='off')
+(await get('chats','toUid')).filter(m=>m.fromUid!==uid).forEach(m=>items.push({icon:'✉️',text:(m.fromName||'مستخدم')+' أرسل لك رسالة خاصة',ts:m.createdAt&&m.createdAt.toMillis?m.createdAt.toMillis():0,chat:true}));
+items.sort((a,b)=>b.ts-a.ts);
+let seen=+localStorage.getItem('ohNotifSeen')||0;
+let n=items.filter(i=>i.ts>seen).length;
+if($('notifBadge'))$('notifBadge').textContent=n?' '+n:'';
+if(show){$('inboxList').innerHTML=items.length?items.map(i=>
+`<div class="pcard" ${i.postId?`onclick="openPost('${i.postId}')"`:i.chat?`onclick="goTo('messages')"`:''} style="cursor:pointer">
+<p>${i.icon} ${esc(i.text)}</p><p class="loc">${i.ts?new Date(i.ts).toLocaleString('ar'):''}</p></div>`).join('')
+:'<p>لا توجد إشعارات بعد 🔔</p>';
+localStorage.setItem('ohNotifSeen',Date.now());if($('notifBadge'))$('notifBadge').textContent=''}
+return items};
+window.openInbox=async()=>{goTo('inboxPage');$('inboxList').innerHTML='<p>جارٍ التحميل...</p>';await loadNotifications(true)};
+
+window.googleLogin=async()=>{try{let r=await signInWithPopup(auth,new GoogleAuthProvider());
+if(r.user.displayName&&!localStorage.getItem('ohName'))localStorage.setItem('ohName',r.user.displayName);
+toast('مرحباً بك ✅')}catch(e){err(e)}};
+const OWNER_UID='vOQ9AaeW53hz5rtJeekIPAUu97Z2';
+window.openOwner=async()=>{if(!currentUser||currentUser.uid!==OWNER_UID)return;goTo('ownerPage');
+$('reportsList').innerHTML='<p>جارٍ تحميل البلاغات...</p>';
+try{let snap=await getDocs(query(collection(db,'reports'),orderBy('createdAt','desc')));
+let list=snap.docs.map(d=>({id:d.id,...d.data()}));
+$('reportsList').innerHTML=list.length?list.map(r=>{let p=posts.find(x=>x.id===r.postId);
+let dt=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar'):'';
+let st=r.status==='resolved'?'✅ تمت المعالجة':r.status==='dismissed'?'🚫 بلاغ مرفوض':'🆕 جديد';
+return `<div class="pcard"><h3>${esc(r.postTitle||(p?p.title:'منشور محذوف'))}</h3>
+<p>السبب: ${esc(r.reason||'غير مذكور')}</p><p class="loc">${dt} · ${st}</p>
+<div class="row">${p?`<button class="btn" onclick="openPost('${r.postId}')">فتح المنشور</button>`:''}
+${r.status==='new'||!r.status?`<button class="btn goldb" onclick="ownerDeletePost('${r.id}','${r.postId}')">حذف المنشور</button>
+<button class="btn ghost" style="color:#173d29" onclick="ownerReport('${r.id}','dismissed')">رفض البلاغ</button>`:''}</div></div>`}).join('')
+:'<p>لا توجد بلاغات بعد ✅</p>'}
+catch(e){$('reportsList').innerHTML='<p>تعذر قراءة البلاغات. قواعد Firestore تحتاج ضبطاً لصلاحية المالك.</p>'}};
+window.ownerReport=async(id,st)=>{try{await updateDoc(doc(db,'reports',id),{status:st,resolvedAt:serverTimestamp()});
+toast(st==='dismissed'?'تم رفض البلاغ':'تمت المعالجة ✅');openOwner()}catch(e){toast('منعت قواعد Firestore هذا الإجراء')}};
+window.ownerDeletePost=async(rid,pid)=>{if(!confirm('حذف المنشور المخالف نهائياً؟'))return;
+try{await deleteDoc(doc(db,'posts',pid));await updateDoc(doc(db,'reports',rid),{status:'resolved',action:'deleted',resolvedAt:serverTimestamp()});
+toast('تم حذف المنشور ✅');openOwner()}catch(e){toast('منعت قواعد Firestore الحذف')}};
+window.reportPost=async()=>{if(!currentPost)return;let reason=prompt('سبب البلاغ (اختياري): إساءة، احتيال، محتوى مخالف...');if(reason===null)return;
+try{await addDoc(collection(db,'reports'),{postId:currentPost.id,postTitle:currentPost.title||'',reason:reason||'',reporterUid:currentUser?currentUser.uid:'',ownerUid:currentPost.ownerUid,status:'new',createdAt:serverTimestamp()});toast('تم إرسال البلاغ ✅')}
+catch(e){toast('منعت قواعد Firestore إرسال البلاغ.')}};
+window.deleteAccount=async()=>{if(!currentUser)return;if(!confirm('حذف حسابك نهائياً؟ لا يمكن التراجع عن هذا الإجراء'))return;
+let pw=prompt('اكتب كلمة المرور للتأكيد');if(!pw)return;
+try{await reauthenticateWithCredential(currentUser,EmailAuthProvider.credential(currentUser.email,pw));
+let uid=currentUser.uid;
+for(let [col,field] of [['posts','ownerUid'],['comments','uid'],['likes','uid']]){
+try{let snap=await getDocs(query(collection(db,col),where(field,'==',uid)));
+for(let d of snap.docs)await deleteDoc(doc(db,col,d.id))}catch(e){}}
+try{await deleteDoc(doc(db,'users',uid))}catch(e){}
+await deleteUser(currentUser);localStorage.clear();toast('تم حذف الحساب ومنشوراتك')}catch(e){err(e)}};
+window.saveProfileCloud=async()=>{if(!currentUser)return;try{await setDoc(doc(db,'users',currentUser.uid),
+{name:localStorage.getItem('ohName')||'',country:localStorage.getItem('ohCountry')||'',photo:localStorage.getItem('ohAvatar')||''},{merge:true})}catch(e){}};
+window.loadProfileCloud=async()=>{if(!currentUser)return;try{let d=await getDoc(doc(db,'users',currentUser.uid));
+if(d.exists()){let u=d.data();if(u.name)localStorage.setItem('ohName',u.name);if(u.country)localStorage.setItem('ohCountry',u.country);
+if(u.photo)localStorage.setItem('ohAvatar',u.photo);$('profileName').textContent=localStorage.getItem('ohName')||'';showAvatar();render()}}catch(e){}};
+onSnapshot(collection(db,'likes'),sn=>{cloudLikes=sn.docs.map(d=>d.data());render()},()=>{});
+onSnapshot(collection(db,'comments'),sn=>{cloudComments=sn.docs.map(d=>({id:d.id,...d.data()}));
+render();if(currentPost&&$('commentsPage').classList.contains('active'))openComments(currentPost.id)},()=>{});
+window.toggleLike=async id=>{if(!currentUser)return toast('سجل الدخول أولاً');
+let key=id+'_'+currentUser.uid;
+if(likedByMe(id)){localLikes=localLikes.filter(l=>!(l.postId===id&&l.uid===currentUser.uid));
+localStorage.setItem('ohLikes',JSON.stringify(localLikes));render();
+try{await deleteDoc(doc(db,'likes',key))}catch(e){}}
+else{localLikes.push({postId:id,uid:currentUser.uid});
+localStorage.setItem('ohLikes',JSON.stringify(localLikes));render();
+try{await setDoc(doc(db,'likes',key),{postId:id,uid:currentUser.uid,postOwnerUid:(posts.find(p=>p.id===id)||{}).ownerUid||'',name:localStorage.getItem('ohName')||'',createdAt:serverTimestamp()})}catch(e){}}};
+window.addComment=async id=>{if(!currentUser)return toast('سجل الدخول أولاً');
+let t=$('commentText').value.trim();if(!t)return;
+let c={id:'c'+Date.now(),postId:id,uid:currentUser.uid,
+name:localStorage.getItem('ohName')||(currentUser.email||'').split('@')[0],
+photo:localStorage.getItem('ohAvatar')||'',text:t,ts:Date.now(),postOwnerUid:(posts.find(p=>p.id===id)||{}).ownerUid||''};
+localComments.push(c);localStorage.setItem('ohComments',JSON.stringify(localComments));
+openComments(id);toast('تم نشر تعليقك 💬');
+try{await setDoc(doc(db,'comments',c.id),{...c,createdAt:serverTimestamp()})}catch(e){}};
+window.changePassword=async()=>{if(!currentUser)return;
+try{await sendPasswordResetEmail(auth,currentUser.email);
+toast('أرسلنا رابط تغيير كلمة المرور إلى بريدك ✅')}catch(e){err(e)}};
+setCountry(countrySel);
+</script></body></html>

@@ -154,7 +154,7 @@ body:not(.dark){color-scheme:light}
 <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email"><input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
 <button class="btn" id="loginBtn">تسجيل الدخول</button><button class="btn goldb" onclick="goTo('signup')">إنشاء حساب جديد</button>
 <button class="btn ghost" onclick="goTo('forgot')">نسيت كلمة المرور؟</button>
-<div class="social"><button onclick="googleLogin()" style="background:#fff;color:#111;border:1px solid #ddd"><svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:-4px"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-6.6 0-12-5.4-12-12 0-1.3.2-2.6.7-3.8L6.3 14.7C4.9 17.5 4 20.6 4 24c0 11 9 20 20 20z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Google</button><button onclick="later('Facebook')" style="background:#1877F2;color:#fff"><span style="font-size:20px;font-weight:900;vertical-align:-2px">f</span> Facebook</button></div></section>
+<div class="social"><button onclick="googleLogin()" style="background:#fff;color:#111;border:1px solid #ddd"><svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:-4px"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-6.6 0-12-5.4-12-12 0-1.3.2-2.6.7-3.8L6.3 14.7C4.9 17.5 4 20.6 4 24c0 11 9 20 20 20z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Google</button><button onclick="later('Facebook')" style="background:#1877F2;color:#fff"><span style="font-size:20px;font-weight:900;vertical-align:-2px">f</span> Facebook</button></div><button id="installBtn" type="button" style="width:100%;margin-top:14px;padding:16px;border-radius:18px;border:2px solid #d4af37;background:#063d22;color:#fff;font-size:18px;font-weight:700;cursor:pointer">⬇ تثبيت التطبيق على الهاتف</button><div id="installHelp" style="display:none;margin-top:12px;padding:14px;border-radius:16px;background:#052e1a;color:#fff;line-height:1.9;text-align:center">من قائمة المتصفح ⋮ اختر<br><b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b></div></section>
 
 <section id="signup" class="screen"><div class="top"><button class="back" onclick="goTo('login')">رجوع</button><h2>إنشاء حساب</h2><span></span></div>
 <img class="logo" src="icon-512.png?v=44"><input id="suEmail" type="email" placeholder="البريد الإلكتروني"><input id="suPassword" type="password" placeholder="كلمة مرور جديدة">
@@ -595,4 +595,17 @@ window.changePassword=async()=>{if(!currentUser)return;
 try{await sendPasswordResetEmail(auth,currentUser.email);
 toast('أرسلنا رابط تغيير كلمة المرور إلى بريدك ✅')}catch(e){err(e)}};
 setCountry(countrySel);
-</script></body></html>
+</script><script>
+let deferredInstall=null;
+const installBtn=document.getElementById('installBtn');
+const installHelp=document.getElementById('installHelp');
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){installBtn.style.display='none';}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
+installBtn.onclick=async()=>{
+  if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;}
+  else{installHelp.style.display='block';}
+};
+window.addEventListener('appinstalled',()=>{installBtn.style.display='none';installHelp.style.display='none';});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body></html>

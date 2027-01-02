@@ -209,7 +209,7 @@ body:not(.dark){color-scheme:light}
 
 <section id="ownerPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>👑 لوحة المالك</h2><button onclick="goTo('settings')">←</button></div>
 <div class="infoTxt"><p>البلاغات فقط. لا تظهر هنا رسائل خاصة ولا بيانات مستخدمين.</p></div>
-<div id="reportsList" style="padding:14px"></div></section>
+<div id="ownerStats" style="padding:14px 14px 0"></div><div id="reportsList" style="padding:14px"></div></section>
 
 <section id="inboxPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🔔 إشعاراتي</h2><button onclick="goTo('home')">←</button></div>
 <div id="inboxList" style="padding:14px"></div></section>
@@ -541,6 +541,16 @@ const OWNER_UID='vOQ9AaeW53hz5rtJeekIPAUu97Z2';
 window.openOwner=async()=>{if(!currentUser||currentUser.uid!==OWNER_UID)return;goTo('ownerPage');
 $('reportsList').innerHTML='<p>جارٍ تحميل البلاغات...</p>';
 try{let snap=await getDocs(query(collection(db,'reports'),orderBy('createdAt','desc')));
+try{let _ps=(await getDocs(collection(db,'posts'))).docs.map(d=>d.data());
+let _td=new Date().toDateString();
+let _today=_ps.filter(p=>p.createdAt&&p.createdAt.toDate&&p.createdAt.toDate().toDateString()===_td).length;
+let _new=snap.docs.filter(d=>{let r=d.data();return !r.status||r.status==='new'}).length;
+let _cc={};_ps.forEach(p=>{if(p.country)_cc[p.country]=(_cc[p.country]||0)+1});
+let _top=Object.entries(_cc).sort((x,y)=>y[1]-x[1])[0];
+let _box=(n,t)=>'<div style="flex:1;background:linear-gradient(160deg,#14532d,#1b6b3a);color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 6px;text-align:center"><div style="font-size:24px;font-weight:800;color:#f5d76e">'+n+'</div><div style="font-size:12px;margin-top:4px">'+t+'</div></div>';
+$('ownerStats').innerHTML='<div style="display:flex;gap:8px">'+_box(_ps.length,'كل المنشورات')+_box(_today,'منشورات اليوم')+_box(_new,'بلاغات جديدة')+_box(_top?_top[0]:'-','أكثر دولة نشاطاً')+'</div>';
+}catch(e){$('ownerStats').innerHTML='<p>تعذر قراءة الإحصائيات</p>'}
+
 let list=snap.docs.map(d=>({id:d.id,...d.data()}));
 $('reportsList').innerHTML=list.length?list.map(r=>{let p=posts.find(x=>x.id===r.postId);
 let dt=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar'):'';

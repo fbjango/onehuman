@@ -207,9 +207,9 @@ body:not(.dark){color-scheme:light}
 <button class="listbtn" id="ownerBtn" style="display:none" onclick="openOwner()"><span>👑 لوحة المالك: البلاغات</span><span>‹</span></button>
 <div style="padding:18px"><button class="btn goldb" id="logoutBtn">تسجيل الخروج</button></div></section>
 
-<section id="ownerPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>👑 لوحة المالك</h2><button onclick="goTo('settings')">←</button></div>
+<section id="ownerPage" class="screen" style="background:linear-gradient(180deg,#06231a,#0a3527);color:#fff"><div class="scrHead"><span></span><h2>👑 لوحة المالك</h2><button onclick="goTo('settings')">←</button></div>
 <div class="infoTxt"><p>البلاغات فقط. لا تظهر هنا رسائل خاصة ولا بيانات مستخدمين.</p></div>
-<div id="ownerStats" style="padding:14px 14px 0"></div><div id="reportsList" style="padding:14px"></div></section>
+<div id="ownerStats" style="padding:14px 14px 0"></div><div id="ownerFilterBar" style="padding:10px 14px 0"></div><div id="ownerResults" style="padding:10px 14px"></div><div id="reportsList" style="padding:14px"></div></section>
 
 <section id="inboxPage" class="screen whiteScr"><div class="scrHead"><span></span><h2>🔔 إشعاراتي</h2><button onclick="goTo('home')">←</button></div>
 <div id="inboxList" style="padding:14px"></div></section>
@@ -548,7 +548,30 @@ let _new=snap.docs.filter(d=>{let r=d.data();return !r.status||r.status==='new'}
 let _cc={};_ps.forEach(p=>{if(p.country)_cc[p.country]=(_cc[p.country]||0)+1});
 let _top=Object.entries(_cc).sort((x,y)=>y[1]-x[1])[0];
 let _box=(n,t)=>'<div style="flex:1;background:linear-gradient(160deg,#14532d,#1b6b3a);color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 6px;text-align:center"><div style="font-size:24px;font-weight:800;color:#f5d76e">'+n+'</div><div style="font-size:12px;margin-top:4px">'+t+'</div></div>';
-$('ownerStats').innerHTML='<div style="display:flex;gap:8px">'+_box(_ps.length,'كل المنشورات')+_box(_today,'منشورات اليوم')+_box(_new,'بلاغات جديدة')+_box(_top?_top[0]:'-','أكثر دولة نشاطاً')+'</div>';;/*ownerBoxClick*/[...$('ownerStats').firstElementChild.children].forEach((el,ix)=>{el.style.cursor='pointer';el.onclick=()=>{if(ix===0||ix===1){setCountry('كل الدول');goTo('posts')}else if(ix===2){$('reportsList').scrollIntoView({behavior:'smooth'})}else if(_top){setCountry(_top[0]);goTo('posts')}}});
+let _users='—',_inst='0';
+try{_users=(await getDocs(collection(db,'users'))).size}catch(e){}
+try{_inst=(await getDocs(collection(db,'installs'))).size}catch(e){}
+window._ownerPosts=_ps;window._ownerTop=_top?_top[0]:'';
+window.ownerFilter=function(kind){
+let bar=$('ownerFilterBar'),res=$('ownerResults');let list=_ps,label='';
+if(kind==='today'){let t=new Date().toDateString();list=_ps.filter(p=>p.createdAt&&p.createdAt.toDate&&p.createdAt.toDate().toDateString()===t);label='منشورات اليوم فقط'}
+else if(kind==='country'){list=_ps.filter(p=>(p.country||'')===window._ownerTop);label='دولة: '+window._ownerTop}
+else if(kind==='all'){label='كل المنشورات'}
+else if(kind==='reports'){$('reportsList').scrollIntoView({behavior:'smooth'});return}
+else{bar.innerHTML='';res.innerHTML='<p style="color:#f5d76e;text-align:center">هذا الرقم للعرض فقط</p>';return}
+bar.innerHTML='<div style="display:flex;align-items:center;gap:8px;color:#f5d76e;font-weight:800">التصفية الآن: <span style="background:linear-gradient(90deg,#d4af37,#f5d76e);color:#173d29;border-radius:20px;padding:6px 12px">'+esc(label)+' <b style="cursor:pointer" onclick="ownerFilter(\'clear\')">✕</b></span></div>';
+if(kind==='clear'){bar.innerHTML='';res.innerHTML='';return}
+res.innerHTML='<p style="color:#fff;font-weight:800">المنشورات ('+list.length+')</p>'+(list.length?list.map(p=>'<div style="background:rgba(255,255,255,.06);border:1px solid #d4af37;border-radius:14px;padding:12px;margin:8px 0;color:#fff"><b>'+esc(p.title||'بدون عنوان')+'</b><div style="color:#f5d76e;font-size:13px">'+esc(p.country||'')+'</div><p style="margin:6px 0 0">'+esc(p.description||'')+'</p></div>').join(''):'<p style="color:#fff">لا توجد منشورات مطابقة</p>');
+res.scrollIntoView({behavior:'smooth'})};
+let _card=(icon,label,val,kind)=>'<button onclick="ownerFilter(\''+kind+'\')" style="background:linear-gradient(160deg,#0d3b2a,#14532d);border:2px solid #d4af37;border-radius:16px;padding:12px 4px;color:#fff;text-align:center;cursor:pointer"><div style="font-size:24px">'+icon+'</div><div style="font-size:12px;font-weight:800;margin-top:4px">'+label+'</div><div style="font-size:22px;font-weight:900;color:#f5d76e;margin:4px 0;word-break:break-word">'+val+'</div><div style="font-size:11px;background:rgba(212,175,55,.18);border:1px solid #d4af37;border-radius:12px;padding:3px 6px">👆 اضغط للتصفية</div></button>';
+$('ownerStats').innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
++_card('🗂️','كل المنشورات',_ps.length,'all')
++_card('📅','منشورات اليوم',_today,'today')
++_card('🚩','بلاغات جديدة',_new,'reports')
++_card('🌍','أكثر دولة نشاطاً',_top?_top[0]:'-','country')
++_card('👥','المسجلون',_users,'users')
++_card('⬇️','تنزيلات التطبيق',_inst,'inst')
++'</div>';
 }catch(e){$('ownerStats').innerHTML='<p>تعذر قراءة الإحصائيات</p>'}
 
 let list=snap.docs.map(d=>({id:d.id,...d.data()}));

@@ -541,7 +541,7 @@ const OWNER_UID='vOQ9AaeW53hz5rtJeekIPAUu97Z2';
 window.openOwner=async()=>{if(!currentUser||currentUser.uid!==OWNER_UID)return;goTo('ownerPage');
 $('reportsList').innerHTML='<p>جارٍ تحميل البلاغات...</p>';
 try{let snap=await getDocs(query(collection(db,'reports'),orderBy('createdAt','desc')));
-try{let _ps=(await getDocs(collection(db,'posts'))).docs.map(d=>d.data());
+try{let _ps=(await getDocs(collection(db,'posts'))).docs.map(d=>({id:d.id,...d.data()}));
 let _td=new Date().toDateString();
 let _today=_ps.filter(p=>p.createdAt&&p.createdAt.toDate&&p.createdAt.toDate().toDateString()===_td).length;
 let _new=snap.docs.filter(d=>{let r=d.data();return !r.status||r.status==='new'}).length;
@@ -552,17 +552,30 @@ let _users='—',_inst='0';
 try{_users=(await getDocs(collection(db,'users'))).size}catch(e){}
 try{_inst=(await getDocs(collection(db,'installs'))).size}catch(e){}
 window._ownerPosts=_ps;window._ownerTop=_top?_top[0]:'';
+window._of={today:false,country:false};
 window.ownerFilter=function(kind){
-let bar=$('ownerFilterBar'),res=$('ownerResults');let list=_ps,label='';
-if(kind==='today'){let t=new Date().toDateString();list=_ps.filter(p=>p.createdAt&&p.createdAt.toDate&&p.createdAt.toDate().toDateString()===t);label='منشورات اليوم فقط'}
-else if(kind==='country'){list=_ps.filter(p=>(p.country||'')===window._ownerTop);label='دولة: '+window._ownerTop}
-else if(kind==='all'){label='كل المنشورات'}
+let bar=$('ownerFilterBar'),res=$('ownerResults');if(!bar||!res)return;
+if(kind==='today')window._of.today=!window._of.today;
+else if(kind==='country')window._of.country=!window._of.country;
 else if(kind==='reports'){$('reportsList').scrollIntoView({behavior:'smooth'});return}
-else{bar.innerHTML='';res.innerHTML='<p style="color:#f5d76e;text-align:center">هذا الرقم للعرض فقط</p>';return}
-bar.innerHTML='<div style="display:flex;align-items:center;gap:8px;color:#f5d76e;font-weight:800">التصفية الآن: <span style="background:linear-gradient(90deg,#d4af37,#f5d76e);color:#173d29;border-radius:20px;padding:6px 12px">'+esc(label)+' <b style="cursor:pointer" onclick="ownerFilter(\'clear\')">✕</b></span></div>';
-if(kind==='clear'){bar.innerHTML='';res.innerHTML='';return}
-res.innerHTML='<p style="color:#fff;font-weight:800">المنشورات ('+list.length+')</p>'+(list.length?list.map(p=>'<div style="background:rgba(255,255,255,.06);border:1px solid #d4af37;border-radius:14px;padding:12px;margin:8px 0;color:#fff"><b>'+esc(p.title||'بدون عنوان')+'</b><div style="color:#f5d76e;font-size:13px">'+esc(p.country||'')+'</div><p style="margin:6px 0 0">'+esc(p.description||'')+'</p></div>').join(''):'<p style="color:#fff">لا توجد منشورات مطابقة</p>');
-res.scrollIntoView({behavior:'smooth'})};
+else if(kind==='users'||kind==='inst'){res.innerHTML='<p style="color:#f5d76e;text-align:center">هذا الرقم للعرض فقط</p>';return}
+else if(kind==='clearToday')window._of.today=false;
+else if(kind==='clearCountry')window._of.country=false;
+else if(kind==='all'){window._of={today:false,country:false}}
+let list=(window._ownerPosts||[]).slice();
+let t=new Date().toDateString();
+if(window._of.today)list=list.filter(p=>p.createdAt&&p.createdAt.toDate&&p.createdAt.toDate().toDateString()===t);
+if(window._of.country)list=list.filter(p=>(p.country||'')===window._ownerTop);
+list.sort((a,b)=>((b.createdAt&&b.createdAt.toMillis)?b.createdAt.toMillis():0)-((a.createdAt&&a.createdAt.toMillis)?a.createdAt.toMillis():0));
+let chip=(txt,fn)=>'<span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#d4af37,#f5d76e);color:#173d29;border-radius:20px;padding:6px 12px;font-weight:800;font-size:13px">'+txt+' <b style="cursor:pointer" onclick="ownerFilter(\''+fn+'\')">✕</b></span>';
+let chips='';
+if(window._of.today)chips+=chip('📅 منشورات اليوم فقط','clearToday');
+if(window._of.country)chips+=chip('🌍 دولة: '+esc(window._ownerTop||''),'clearCountry');
+if(!chips)chips='<span style="color:#cfe8d8;font-size:13px">كل المنشورات، اضغط بطاقة للتصفية</span>';
+bar.innerHTML='<div style="background:linear-gradient(160deg,#0d3b2a,#14532d);border:2px solid #d4af37;border-radius:16px;padding:12px;margin:10px 0"><div style="color:#f5d76e;font-weight:900;margin-bottom:8px">🔎 التصفية الآن:</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+chips+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#fff"><b>المنشورات <span style="background:#d4af37;color:#173d29;border-radius:50%;padding:2px 8px">'+list.length+'</span></b><span style="font-size:12px;color:#cfe8d8">ترتيب: الأحدث</span></div></div>';
+res.innerHTML=list.length?list.map(p=>{try{return card(p)}catch(e){return '<div style="background:rgba(255,255,255,.06);border:1px solid #d4af37;border-radius:14px;padding:12px;margin:8px 0;color:#fff"><b>'+esc(p.title||'')+'</b><div style="color:#f5d76e;font-size:13px">'+esc(p.country||'')+'</div><p>'+esc(p.description||'')+'</p></div>'}}).join(''):'<p style="color:#fff;text-align:center">لا توجد منشورات مطابقة للتصفية</p>';
+};
+setTimeout(()=>{if(window._ownerPosts)window.ownerFilter('all')},50);
 let _card=(icon,label,val,kind)=>'<button onclick="ownerFilter(\''+kind+'\')" style="background:linear-gradient(160deg,#0d3b2a,#14532d);border:2px solid #d4af37;border-radius:16px;padding:12px 4px;color:#fff;text-align:center;cursor:pointer"><div style="font-size:24px">'+icon+'</div><div style="font-size:12px;font-weight:800;margin-top:4px">'+label+'</div><div style="font-size:22px;font-weight:900;color:#f5d76e;margin:4px 0;word-break:break-word">'+val+'</div><div style="font-size:11px;background:rgba(212,175,55,.18);border:1px solid #d4af37;border-radius:12px;padding:3px 6px">👆 اضغط للتصفية</div></button>';
 $('ownerStats').innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
 +_card('🗂️','كل المنشورات',_ps.length,'all')
